@@ -5,3 +5,9 @@
 - Reconciled the event rules with the test reliability workflow.
 - Defined the evidence needed before a repair can be reviewed.
 - Separated private operator state and public documentation.
+
+## 2026-12-17 · Order reproduction
+
+- Added the booking service, controlled shared-state fixture and observed-order reporter.
+- Captured assertion, exit, timing, runtime, lockfile digest and revision from isolated Vitest processes.
+- Verified the control, two execution orders, bad inputs and a concurrent pair.

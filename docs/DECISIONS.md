@@ -10,3 +10,9 @@
 ## 17 December · Checks
 
 Keep the event gate unchanged. Generate LCOV before the CI scan, disable duplicate automatic analysis and wait for the actual gate. A Vortex connection check is only preflight. Record an analysis outcome for the changed files separately.
+
+## Trial semantics
+
+The booking sample holds a seat until a 60-second expiry. The deliberately coupled suite lives only in the test fixtures. A shuffled seed can repeat an order. Use Vitest's ready callbacks to observe that order and result callbacks to collect outcomes. A name filter can leave gaps in the observed indices. Sort by those indices, never infer a test order from the seed or from source order.
+
+For the first slice, permit only the two bundled suites. A test child receives a minimal environment. Running code requires a trusted checkout, even with that restriction.

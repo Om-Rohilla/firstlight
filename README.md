@@ -4,7 +4,30 @@ Your overnight test reliability engineer.
 
 A test passes alone. After a particular neighbour, it fails. FirstLight is being built to answer two questions in the morning. Which order triggered the failure? What evidence says the fix is safe to review?
 
-**Project status** · Design and tool setup. There is no runnable release or qualifying log yet.
+**Project status** · The first slice records Vitest order and assertion evidence. The autonomous shift and qualifying run are pending.
+
+## Reproduce the controlled case
+
+Use Node 22.18 or newer and a Git checkout. Run these commands from the root.
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run coverage
+```
+
+The sample holds a seat for one minute. Its isolated unit tests pass. A separate controlled fixture deliberately shares a cache between tests. It is excluded from the default suite and exercised in child processes.
+
+```sh
+node node_modules/vitest/vitest.mjs run --config trial.config.ts tests/fixtures/order.spec.ts --sequence.shuffle.tests --sequence.seed=1 -t 'available seat'
+node node_modules/vitest/vitest.mjs run --config trial.config.ts tests/fixtures/order.spec.ts --sequence.shuffle.tests --sequence.seed=1
+node node_modules/vitest/vitest.mjs run --config trial.config.ts tests/fixtures/order.spec.ts --sequence.shuffle.tests --sequence.seed=3
+```
+
+The first command passes. The second intentionally exits 1 after the prior reservation of A causes the availability assertion to fail. The third passes in the reverse order. The reporter emits observed test positions. Filtered runs can leave gaps.
 
 ## Intended workflow
 
@@ -16,6 +39,6 @@ Use a trusted personal repository only. Running a test executes its code. The pr
 
 ## Attribution
 
-Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. The brief was supplied through ChatGPT. Tirion is the designated implementation tool. Implementation evidence and models will be recorded as work lands.
+Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the TypeScript, configs and tests. See [builder evidence](docs/BUILDER.md).
 
 [MIT](LICENSE)

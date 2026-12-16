@@ -7,9 +7,9 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Rules and scoring | [Event review](HACKATHON.md) |
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
 | PENDING | Public history, clean checkout and secrets | Verify remote, scan tracked files, repeat install |
-| PENDING | Primary builder and AI disclosure | Record genuine Tirion edits and review attribution |
+| VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
 | PENDING | Omega collaboration and parallelism | Session, handoff and overlapping trial records |
-| PENDING | Order reproduction | Actual Vitest report with control and repeated failure |
+| VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | BLOCKED | Supervised patch and independent approval | Vortex and Cloud project access, patch, verification results |
 | BLOCKED | Main gate and PR enforcement | Bound project, current analysis and required checks |
 | PENDING | Recovery without duplicate effects | Termination and restart at each boundary |
