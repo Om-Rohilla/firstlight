@@ -5,3 +5,15 @@ Tirion CLI 0.5.0.983 used local Ollama with Qwen 3.5 9B. The coordinator supplie
 The initial manifest contained an invalid package name. npm rejected it. Tirion replaced the configs and npm pinned the requested packages. The coordinator relocated the generated booking sample to the repository root. A second Tirion task corrected the expiration comparison. The first reporter read an invalid error property and yielded negative order indices. TypeScript and an actual shuffled process exposed both issues. Tirion rewrote it using Vitest's ready and result callbacks.
 
 Vortex was disabled during these edits. None of these local checks establishes SonarQube approval.
+
+## Local workflow exercise
+
+[Sanitized checkpoint summary](omega-investigation.json) records an actual development run with four Omega agent steps using the installed Ollama model. The SDK registered the experiment tool and the core workflow called it between Scout and Investigator. The result includes five process receipts in the private ledger. The two later agents provide advisory text. The smoke test made no patch and cannot establish approval. Raw model output stays private.
+
+The application saves each checkpoint in a SQLite row together with a SHA-256 digest. An interrupted step can execute again. A previously recorded trial is looked up by operation key in its run database before starting Vitest. Keep one database per immutable input and use a single coordinator.
+
+## Mid-investigation recovery
+
+During a separate development run on 16 December UTC (17 December IST), the coordinator reached superstep 1 with experiment next. The operator harness observed the original receipt at 20:17:45.971 UTC and sent SIGKILL only to that child. The reduced order had no receipt. The next process resumed from SQLite, reached diagnosis, plan, challenge and final, and exited successfully. The harness compared the entire original trial and Scout node before and after restart with deep equality. Both matched. The private journal retains model outputs. The checked-in test exercises the trial layer without a model.
+
+This covers the investigation boundary only. The workflow tool can re-enter. Model calls and in-flight trials without receipts may repeat.

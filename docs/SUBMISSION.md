@@ -8,11 +8,12 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
 | PENDING | Public history, clean checkout and secrets | Verify remote, scan tracked files, repeat install |
 | VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
-| PENDING | Omega collaboration and parallelism | Session, handoff and overlapping trial records |
+| VERIFIED | Local Omega and parallel trials | [Smoke run](omega-investigation.json) and isolated concurrent pair |
 | VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | BLOCKED | Supervised patch and independent approval | Vortex and Cloud project access, patch, verification results |
 | BLOCKED | Main gate and PR enforcement | Bound project, current analysis and required checks |
-| PENDING | Recovery without duplicate effects | Termination and restart at each boundary |
+| VERIFIED | Investigation recovery | [Actual SIGKILL rehearsal](BUILDER.md) |
+| PENDING | Further recovery cases | Patch, PR receipt, verification and Cloud |
 | PENDING | Report and playback | Four viewports, two passes, offline and error states |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
 | BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |

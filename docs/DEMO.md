@@ -11,3 +11,7 @@
 | 168–175 | Show main gate and links. |
 
 Record as work happens. Hide secrets and unrelated windows. Keep the original capture. Never stage a finding or interrupt qualification. Cut missing claims and report limitations.
+
+## Rehearse a local restart
+
+Install the dependencies, start Ollama with the local model in the README and choose a fresh ID. Run `npm run demo -- rehearsal-01`. The application prints its own PID and the next checkpoint. For a repeatable trial-layer interruption use `npm run test:recovery`. For a live recording wait for the experiment checkpoint and the first saved order. From another terminal verify the printed PID belongs to this demo with `ps -p PID -o command=`, then run `kill -KILL PID` using only that numeric PID. Rerun `npm run demo -- rehearsal-01` in the unchanged checkout. Compare the saved receipts. If the run already finished, repeat with a new ID. This demonstration does not count toward the six-hour log.

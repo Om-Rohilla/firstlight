@@ -9,10 +9,12 @@
   },
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit --strict --skipLibCheck --target es2023 --module nodenext tests/unit/*.ts tests/fixtures/*.ts vitest.config.ts trial.config.ts",
     "lint": "eslint src sample tests",
-    "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "test:recovery": "npm run build && vitest run tests/unit/recovery.test.ts",
+    "test": "npm run build && vitest run",
+    "coverage": "npm run build && vitest run --coverage",
+    "demo": "npm run build && node dist/run.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",

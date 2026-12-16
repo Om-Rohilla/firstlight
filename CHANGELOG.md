@@ -15,3 +15,9 @@
 ## 2026-12-17 · CI
 
 - Added GitHub Actions verification for main and pull requests. The Cloud step requires scanner credentials, checks out the candidate SHA and waits for the gate.
+
+## 2026-12-17 · Local Omega investigation
+
+- Added a four-role Omega workflow, checksummed SQLite checkpoints and five recorded Vitest trials.
+- Confirmed a live mid-batch SIGKILL resumed without changing the saved Scout output or first trial.
+- Added a standalone recovery test and local Ollama demo.

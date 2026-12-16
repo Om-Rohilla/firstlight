@@ -4,7 +4,7 @@ Your overnight test reliability engineer.
 
 A test passes alone. After a particular neighbour, it fails. FirstLight is being built to answer two questions in the morning. Which order triggered the failure? What evidence says the fix is safe to review?
 
-**Project status** · The first slice records Vitest order and assertion evidence. The autonomous shift and qualifying run are pending.
+**Project status** · Local Omega investigation and recovery are available for the booking sample. Repairs, Cloud verification and the qualifying run are pending.
 
 ## Reproduce the controlled case
 
@@ -28,6 +28,20 @@ node node_modules/vitest/vitest.mjs run --config trial.config.ts tests/fixtures/
 ```
 
 The first command passes. The second intentionally exits 1 after the prior reservation of A causes the availability assertion to fail. The third passes in the reverse order. The reporter emits observed test positions. Filtered runs can leave gaps.
+
+## Run the local investigation
+
+Install [Ollama](https://ollama.com/) and start the local service. The demo uses the local Qwen model. Download it first if needed.
+
+```sh
+ollama pull qwen3.5:9b
+npm run demo -- rehearsal-01
+npm run test:recovery
+```
+
+Use a fresh ID for each independent run. Repeat the demo with the same ID in the same unchanged checkout to resume or reopen it. Run one coordinator at a time. Keep the Git checkout clean and avoid changing files between attempts. The fingerprint covers HEAD, lockfile and model, and cannot detect all uncommitted edits. The database and raw agent messages in `.state/` are private. The recovery test exercises SIGKILL without a model.
+
+Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier currently provide advice. Neither can approve changes.
 
 ## Intended workflow
 
