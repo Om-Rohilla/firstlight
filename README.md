@@ -42,3 +42,9 @@ Use a trusted personal repository only. Running a test executes its code. The pr
 Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the TypeScript, configs and tests. See [builder evidence](docs/BUILDER.md).
 
 [MIT](LICENSE)
+
+## Connect SonarQube Cloud
+
+Import this public repository via GitHub and use CI-based analysis. Disable automatic analysis to avoid duplicate scans. Keep the event gate unchanged. In GitHub Actions add repository variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` using the actual Cloud keys. Configure `SONAR_TOKEN` as a repository secret with analysis permission. This workflow targets the default EU region. It intentionally fails closed without configuration. Do not expose secrets to forks.
+
+In Tirion open `/config vortex`, sign in, select the same region, organization and project, then verify `tirion vortex status` from this checkout. Keep both Vortex results and the candidate Cloud analysis. See [setup references](docs/HACKATHON.md).

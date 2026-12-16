@@ -11,3 +11,7 @@
 - Added the booking service, controlled shared-state fixture and observed-order reporter.
 - Captured assertion, exit, timing, runtime, lockfile digest and revision from isolated Vitest processes.
 - Verified the control, two execution orders, bad inputs and a concurrent pair.
+
+## 2026-12-17 · CI
+
+- Added GitHub Actions verification for main and pull requests. The Cloud step requires scanner credentials, checks out the candidate SHA and waits for the gate.
