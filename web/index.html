@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirstLight · Morning report</title>
+  <link rel="icon" href="data:,">
+  <style>/*STYLES*/</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <svg width="44" height="36" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 6 22 A 16 16 0 0 1 38 22" fill="#F09A57" stroke="#333" stroke-width="2"/>
+        <line x1="8" y1="24" x2="42" y2="24" stroke="#333" stroke-width="2"/>
+        <line x1="11" y1="28" x2="33" y2="28" stroke="#333" stroke-width="2"/>
+      </svg>
+      <span>FirstLight</span>
+    </div>
+    <code id="repo"></code>
+    <select id="history" aria-label="Run history"></select>
+    <button id="export">Export report</button>
+  </header>
+
+  <section class="lead">
+    <h1>Morning report</h1>
+    <p id="summary"></p>
+    <small id="updated"></small>
+  </section>
+
+  <section class="rail">
+    <h2>Shift timeline</h2>
+    <ol id="timeline"></ol>
+  </section>
+
+  <div class="grid">
+    <article class="panel">
+      <small>Recorded run</small>
+      <h2>Replay the failure</h2>
+      <code id="file"></code>
+      <p id="cause"></p>
+      <nav class="tabs">
+        <button data-trial="original" class="tab">Original</button>
+        <button data-trial="reverse" class="tab">Reverse</button>
+        <button data-trial="control" class="tab">Isolated</button>
+        <button data-trial="reduced" class="tab">Reduced</button>
+      </nav>
+      <ol id="steps"></ol>
+      <pre id="assertion" aria-live="polite"></pre>
+      <div class="controls">
+        <button id="prev">Previous</button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next">Next</button>
+        <button id="copy">Copy command</button>
+      </div>
+      <details>
+        <summary>Reproduce locally</summary>
+        <pre id="command"></pre>
+      </details>
+    </article>
+
+    <aside class="panel decision">
+      <h2>Decision</h2>
+      <strong id="verdict"></strong>
+      <p id="action"></p>
+      <dl id="checks"></dl>
+      <details>
+        <summary>Verification detail</summary>
+        <div id="evidence"></div>
+      </details>
+    </aside>
+  </div>
+
+  <details class="panel">
+    <summary>Trial receipts</summary>
+    <div id="receipts"></div>
+  </details>
+
+  <script id="data" type="application/json">__DATA__</script>
+  <script>/*LOGIC*/</script>
+</body>
+</html>

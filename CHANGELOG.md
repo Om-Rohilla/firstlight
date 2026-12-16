@@ -21,3 +21,9 @@
 - Added a four-role Omega workflow, checksummed SQLite checkpoints and five recorded Vitest trials.
 - Confirmed a live mid-batch SIGKILL resumed without changing the saved Scout output or first trial.
 - Added a standalone recovery test and local Ollama demo.
+
+## 2026-12-17 · Morning Report
+
+- Read recorded investigations through a loopback viewer and export a standalone HTML recording and Markdown summary.
+- Switch between the original trial, reverse order, isolated control and reduced pair. Inspect observed durations, commands, assertions and verification gaps.
+- Embed DM Sans and Inter for offline use.

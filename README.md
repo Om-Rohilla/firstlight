@@ -4,7 +4,7 @@ Your overnight test reliability engineer.
 
 A test passes alone. After a particular neighbour, it fails. FirstLight is being built to answer two questions in the morning. Which order triggered the failure? What evidence says the fix is safe to review?
 
-**Project status** · Local Omega investigation and recovery are available for the booking sample. Repairs, Cloud verification and the qualifying run are pending.
+**Project status** · Local Omega investigation, recovery and recorded playback are available for the booking sample. Patch approval and the qualifying run remain blocked. See the [evidence register](docs/SUBMISSION.md).
 
 ## Reproduce the controlled case
 
@@ -43,9 +43,22 @@ Use a fresh ID for each independent run. Repeat the demo with the same ID in the
 
 Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier currently provide advice. Neither can approve changes.
 
+## Read the Morning Report
+
+Use the ID from the demo above.
+
+```sh
+npm run report -- --id rehearsal-01
+npm run dev
+```
+
+Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The last view removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests. Refresh to read new checkpoints.
+
+The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. The browser export includes the loaded history. Review test names, paths, commands and assertion text before sharing any export.
+
 ## Intended workflow
 
-Scout selects a case. Investigator replays it in isolated Vitest processes. The repair coordinator delegates setup or teardown changes to Tirion. An independent verifier challenges the patch with the original order, unseen seeds and revision-specific checks. A local Morning Report will show the recording and gaps in evidence. A human decides whether to merge.
+Scout selects a case. Investigator replays it in isolated Vitest processes. The repair coordinator delegates setup or teardown changes to Tirion. An independent verifier challenges the patch with the original order, unseen seeds and revision-specific checks. A human decides whether to merge.
 
 Use a trusted personal repository only. Running a test executes its code. The project targets Node 22.18 or newer, npm, Git, GitHub CLI, Omega and Tirion with SonarQube Cloud.
 
@@ -53,7 +66,9 @@ Use a trusted personal repository only. Running a test executes its code. The pr
 
 ## Attribution
 
-Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the TypeScript, configs and tests. See [builder evidence](docs/BUILDER.md).
+Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the application, configs and tests. See [builder evidence](docs/BUILDER.md).
+
+The report embeds local Latin subsets of [DM Sans](docs/licenses/DM-Sans-OFL.txt) and [Inter](docs/licenses/Inter-OFL.txt), distributed through Fontsource under the SIL Open Font License.
 
 [MIT](LICENSE)
 

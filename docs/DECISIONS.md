@@ -16,3 +16,11 @@ Keep the event gate unchanged. Generate LCOV before the CI scan, disable duplica
 The booking sample holds a seat until a 60-second expiry. The deliberately coupled suite lives only in the test fixtures. A shuffled seed can repeat an order. Use Vitest's ready callbacks to observe that order and result callbacks to collect outcomes. A name filter can leave gaps in the observed indices. Sort by those indices, never infer a test order from the seed or from source order.
 
 For the first slice, permit only the two bundled suites. A test child receives a minimal environment. Running code requires a trusted checkout, even with that restriction.
+
+## Reusing stored evidence
+
+FileMemoryStore was exercised separately with a real recorded summary. An Omega search with a workspace scope and matching ID returned one record. A different workspace returned none. Keep that context separate from the private SQLite ledger. The latter determines whether an experiment must run.
+
+In a separate local probe, Omega's SubagentSupervisor launched the actual Tirion Vortex status command. It returned exit 1 and a disabled phase. The probe used an encrypted session store under an ignored directory. This proves only invocation and refusal. A writable worktree alone does not provide a security boundary.
+
+The scheduler probe used the library's interval cadence. Two decisions one second apart with a common last completed time produced the same key for a due interval. Never derive an operation identity from a fresh wall-clock read alone.

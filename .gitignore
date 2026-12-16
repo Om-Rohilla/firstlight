@@ -37,3 +37,5 @@ playwright-report/
 test-results/
 AGENTS.md
 PROJECT_MEMORY.md
+output/playwright/
+.playwright-cli/

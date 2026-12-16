@@ -17,3 +17,9 @@ The application saves each checkpoint in a SQLite row together with a SHA-256 di
 During a separate development run on 16 December UTC (17 December IST), the coordinator reached superstep 1 with experiment next. The operator harness observed the original receipt at 20:17:45.971 UTC and sent SIGKILL only to that child. The reduced order had no receipt. The next process resumed from SQLite, reached diagnosis, plan, challenge and final, and exited successfully. The harness compared the entire original trial and Scout node before and after restart with deep equality. Both matched. The private journal retains model outputs. The checked-in test exercises the trial layer without a model.
 
 This covers the investigation boundary only. The workflow tool can re-enter. Model calls and in-flight trials without receipts may repeat.
+
+## Morning Report review
+
+Tirion implemented the viewer, server, SQLite reader and browser scripts. The coordinator installed the pinned font packages, retained their licenses and ran the browser checks. Review rejected one draft that shadowed the replay handlers, a Markdown generator that used a nonexistent trial field, and an invalid test expression. The local tool index includes rejected edits.
+
+Chromium exercised Original, Reverse, Isolated and Reduced at 390, 768, 1280 and 1440 pixels. Checks covered step counts, previous and next boundaries, single pressed state, the failed assertion, expandable evidence and a real download at each width. A separate offline tab opened the phone download. Keyboard activation reached the failed step in the reduced pair with zero network resources and zero running animations under reduced motion. The empty-history and long-name cases use temporary input in an isolated browser tab. They are layout checks only.

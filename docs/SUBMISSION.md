@@ -14,7 +14,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | BLOCKED | Main gate and PR enforcement | Bound project, current analysis and required checks |
 | VERIFIED | Investigation recovery | [Actual SIGKILL rehearsal](BUILDER.md) |
 | PENDING | Further recovery cases | Patch, PR receipt, verification and Cloud |
-| PENDING | Report and playback | Four viewports, two passes, offline and error states |
+| VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
+| PENDING | Live view and patch comparison | Require active schedule receipts and an independently tested candidate |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
 | BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
