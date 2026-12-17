@@ -19,7 +19,9 @@ For the first slice, permit only the two bundled suites. A test child receives a
 
 ## Reusing stored evidence
 
-FileMemoryStore was exercised separately with a real recorded summary. An Omega search with a workspace scope and matching ID returned one record. A different workspace returned none. Keep that context separate from the private SQLite ledger. The latter determines whether an experiment must run.
+Each fresh Omega graph receives matching signatures from FileMemoryStore. The workspace is fixed to this repository and the tag is the fixture path. The stored content hashes the Git revision, fixture, observed names, outcomes and messages. Repeated confirmations of the same signature reuse the record. A different checkout starts with its own store. A new run still needs all five trial receipts.
+
+Memory supplies context to Scout. The SQLite ledger decides whether a trial already ran. A resumed workflow uses the saved input even if the memory file has since changed. All three local coordinators take the same exclusive lock before opening a run, including the first steps before an Omega checkpoint exists.
 
 In a separate local probe, Omega's SubagentSupervisor launched the actual Tirion Vortex status command. It returned exit 1 and a disabled phase. The probe used an encrypted session store under an ignored directory. This proves only invocation and refusal. A writable worktree alone does not provide a security boundary.
 

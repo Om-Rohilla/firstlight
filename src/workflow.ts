@@ -14,11 +14,15 @@ import {
 import { agent, tool } from "@future-agi/omega-sdk";
 import type { Ledger } from "./ledger.js";
 import { investigate } from "./investigate.js";
+import { localRequests } from "./budget.js";
+import { prior, remember } from "./history.js";
 
 export async function runWorkflow(db: Ledger, file: string, caseId: string) {
   const provider = createOllamaChatProvider({
     model: process.env.OMEGA_MODEL || "qwen3.5:9b",
     think: false,
+    baseUrl: "http://127.0.0.1:11434",
+    fetch: localRequests(db),
     numCtx: 32768,
   });
 
@@ -66,6 +70,7 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
       execute: async () => {
         const finding = await investigate(db, file);
         db.set("finding", finding);
+        await remember(finding);
         return {
           caseId,
           confirmed: finding.confirmed,
@@ -130,7 +135,8 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
       input: {
         file,
         caseId,
-        task: "Investigate booking cache test isolation.",
+        priorSignatures: await prior(file),
+        task: "Investigate booking cache test isolation. Prior signatures indicate earlier confirmations only. Always reproduce from scratch for this case.",
       },
     });
   }

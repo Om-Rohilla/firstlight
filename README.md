@@ -50,6 +50,8 @@ Use a fresh ID for each independent run. Repeat the demo with the same ID in the
 
 Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier provide advice during this recording. For a real candidate, use the separate repair rehearsal below. Local verification cannot approve changes.
 
+New investigations can recall up to five prior failure signatures for the same fixture in this checkout. Omega keeps these in `.state/findings.json`. A signature includes the revision in its hash. Use a second ID to see the same case tested again. Reopening an existing ID keeps the input saved in its checkpoint.
+
 ## Rehearse the schedule
 
 Start from a clean checkout on a dedicated development branch. Run the preflight and read each line. A missing Cloud account blocks approval. The rehearsal only needs local Git, Node, installed dependencies and the local Ollama model.
@@ -173,7 +175,7 @@ The [example](.env.example) lists the intended operating limits. The Node comman
 | `TIRION_VORTEX_PROJECT` | Reserved. Select the same project as CI. |
 | `RUN_MINUTES` | The 390-minute target is reserved. Supply a short development duration with `--minutes`. |
 | `POLL_MINUTES` | The development scheduler uses a fixed ten-minute cadence. |
-| `MAX_WRITERS` | The scheduler and repair commands share one writer lock. |
+| `MAX_WRITERS` | The demo, scheduler and repair commands share one writer lock per checkout. Reserve each run ID for one command. |
 | `MAX_PATCH_ATTEMPTS` | The worker loop permits at most two attempts. An unresolved intent stops it earlier. |
-| `MAX_MODEL_CALLS` | Target of 24 per shift. A shift-wide budget is still pending. |
+| `MAX_MODEL_CALLS` | Each run has 24 request slots. Omega reserves one per request. A Tirion attempt reserves six up front. Failed requests and unused reservations still count. |
 | `PUBLISH_DRAFTS` | Defaults to false. The local rehearsal has no remote publishing operation. |

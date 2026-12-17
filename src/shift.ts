@@ -20,7 +20,13 @@ try {
   let s = db.get<Shift>("shift");
 
   if (mode === "shift") {
-    if (s || db.get("checkpoint")) throw new Error("Already running");
+    if (
+      s ||
+      db.get("checkpoint") ||
+      db.get("fingerprint") ||
+      db.get("repairBase")
+    )
+      throw new Error("Already running");
     s = {
       id,
       minutes,

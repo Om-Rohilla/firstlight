@@ -3,6 +3,7 @@ import type { Finding } from "./investigate.js";
 import { guard } from "./guard.js";
 import { delegate } from "./worker.js";
 import { verify } from "./verify.js";
+import { reserve } from "./budget.js";
 import assert from "node:assert/strict";
 
 export async function repair(db: Ledger, id: string, root: string, f: Finding) {
@@ -21,6 +22,7 @@ export async function repair(db: Ledger, id: string, root: string, f: Finding) {
       }
 
       guard(root, sha, false);
+      reserve(db, 6);
       db.set(prefixKey + ":intent", { sha, utc: new Date().toISOString() });
       outcome = await delegate(db, root, id, f, attempt);
       db.set(prefixKey, outcome);

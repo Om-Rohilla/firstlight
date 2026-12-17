@@ -21,6 +21,10 @@ This is the design contract. See [current status](SUBMISSION.md) for actual cove
 
 ## Development schedule
 
+The demo, shift and repair entry points share a single writer lock in the checkout. Each records its own run identity before calling Omega. The shift and repair commands also require a clean working tree. Use a fresh ID when switching entry points.
+
+Each run has its own ledger counter for model reservations. The Omega provider reserves one slot before each POST to the loopback Ollama chat endpoint. It rejects other destinations and prevents redirects. Run Ollama in local-only mode with a downloaded model. The supervised Tirion CLI has its own six-request limit, so a new worker reserves six slots before saving intent. Reusing a confirmed result consumes no additional reservation. A crash or a failed request can leave unused reservations. The ceiling is 24 per run, including retries. The counter measures reservations and can exceed actual requests.
+
 The shift coordinator holds an exclusive SQLite transaction on a separate lock file. It checks the Git head, tracked changes, lockfile, model name and Node version. Each recorded run has its own ledger. The timed loop asks Omega for the next ten-minute interval and uses the resulting epoch key plus the seed to look up trial receipts. The first pair uses seeds 100 and 101. A long sleep or a restart can miss an interval. Missed time does not count as work.
 
 Each update replaces the exported event log from the ledger through a temporary file and a rename. A confirmation may be written again if the process dies before advancing the cursor. The trial rows are reused. The evidence command compares event bytes, sequence, identity, times, duration, revision, a reconstructed HTML export and the Markdown revision. It checks local consistency. It cannot authenticate the machine or prove unattended operation.

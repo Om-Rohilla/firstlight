@@ -61,3 +61,13 @@ In a private copy of the completed case the snapshot reader rejected three indiv
 The [development PR](https://github.com/Om-Rohilla/firstlight/pull/1) was at `e2c0b7e` and main at `c68a49d`. During development of the checker on 17 December UTC, the operator killed the read-only child at 17:57:15.394 after it saved the PR refs and before it recorded a decision. The next invocation read the same PR refs and saved BLOCKED at 17:57:22.028. [Workflow run 50118772715](https://github.com/Om-Rohilla/firstlight/actions/runs/50118772715) returned a failed job with zero steps. No scanner result was available.
 
 This exercise covers recovery during observation of an existing PR. It did not create a PR, recover a remote write or observe a live pending Cloud analysis. Separate in-memory controls classified a running job as PENDING. Changing the IDs, attempt, workflow digest, PR state or either revision blocked that control. These checks do not provide a hosted pass.
+
+## Local run boundaries
+
+In isolated temporary directories, an exclusive transaction prevented each of the three commands from opening a run ledger. A separate check created only the first durable identifier for a demo, shift or repair, before a checkpoint. The other two commands refused each identifier. All six refusals left the original rows and digests unchanged.
+
+The memory check read two actual confirmed findings from the timed investigation and the repair rehearsal. Each was stored twice in a temporary Omega workspace. Recall returned one signature per fixture and none for an unrelated fixture or workspace. The saved content contained no test names or assertion text.
+
+The local Node 22.22.0 compatibility check used the version pinned in the Actions workflow. The isolated test passed. Seed 1 ran the earlier booking before the availability test and failed at that test. Seed 3 reversed the order and passed. A local macOS check cannot establish a hosted Linux workflow result.
+
+A separate budget check substituted a failing transport in a temporary ledger. Six slots each for two workers and 12 failed requests exhausted the 24-slot ceiling. Two database reopens preserved the count. The next worker and model request were refused before dispatch. This exercise used no network calls. The same checks ran under Node 22.22.0 and 26.9.0.

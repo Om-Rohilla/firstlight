@@ -46,7 +46,7 @@ const main = async () => {
     const repairBase = db.get<string>("repairBase");
     if (repairBase === undefined) {
       assert(
-        !db.get("checkpoint") && !db.get("shift"),
+        !db.get("checkpoint") && !db.get("shift") && !db.get("fingerprint"),
         "Use a fresh repair ID",
       );
       guard(root, sha, false);
