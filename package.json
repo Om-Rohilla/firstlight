@@ -16,8 +16,12 @@
     "coverage": "npm run build && vitest run --coverage",
     "demo": "npm run build && node dist/run.js",
     "dev": "npm run build && node dist/server.js",
+    "shift": "npm run build && node dist/shift.js shift",
+    "resume": "npm run build && node dist/shift.js resume",
+    "doctor": "npm run build && node dist/doctor.js",
+    "verify:evidence": "npm run build && node dist/evidence.js",
     "report": "npm run build && node dist/server.js report",
-    "test:ui": "node --check web/details.js && node --check web/report.js && node --check web/replay.js"
+    "test:ui": "node --check web/details.js && node --check web/report.js && node --check web/replay.js && node --check web/start.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

@@ -43,6 +43,32 @@ Use a fresh ID for each independent run. Repeat the demo with the same ID in the
 
 Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier currently provide advice. Neither can approve changes.
 
+## Rehearse the schedule
+
+Start from a clean checkout on a dedicated development branch. Run the preflight and read each line. A missing Cloud account blocks approval. The rehearsal only needs local Git, Node, installed dependencies and the local Ollama model.
+
+```sh
+npm run doctor
+npm run shift -- --id demo-01 --minutes 15
+npm run resume -- --id demo-01
+npm run report -- --id demo-01
+npm run verify:evidence -- --id demo-01
+```
+
+Use a new ID for every independent rehearsal. Leave the revision and environment unchanged. The first command after doctor starts the investigation. The other commands reopen the same run, export the recording and compare it with the saved data. Allow time for the model to finish. A slow initial workflow can exceed a short requested duration. Each due interval can add another observed pair of seeds to the private log.
+
+The event checker tests internal consistency. Someone with write access to the ledger can replace local data. The command cannot prove unattended operation, account ownership or a hosted gate.
+
+### Qualification remains blocked
+
+Do not start a qualifying run until external checks, recovery, power, budgets, owner approval and a frozen revision have been verified. The development CLI rejects long runs. These are the reserved command forms.
+
+```sh
+npm run shift -- --id night-01 --minutes 390
+npm run report -- --id night-01
+npm run verify:evidence -- --id night-01
+```
+
 ## Read the Morning Report
 
 Use the ID from the demo above.

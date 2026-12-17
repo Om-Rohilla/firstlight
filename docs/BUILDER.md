@@ -23,3 +23,9 @@ This covers the investigation boundary only. The workflow tool can re-enter. Mod
 Tirion implemented the viewer, server, SQLite reader and browser scripts. The coordinator installed the pinned font packages, retained their licenses and ran the browser checks. Review rejected one draft that shadowed the replay handlers, a Markdown generator that used a nonexistent trial field, and an invalid test expression. The local tool index includes rejected edits.
 
 Chromium exercised Original, Reverse, Isolated and Reduced at 390, 768, 1280 and 1440 pixels. Checks covered step counts, previous and next boundaries, single pressed state, the failed assertion, expandable evidence and a real download at each width. A separate offline tab opened the phone download. Keyboard activation reached the failed step in the reduced pair with zero network resources and zero running animations under reduced motion. The empty-history and long-name cases use temporary input in an isolated browser tab. They are layout checks only.
+
+## Scheduler development
+
+The first local drafts used invalid filesystem methods and an absolute timestamp as the delay. Tirion separated validation from the coordinator, used a dedicated SQLite writer lock and switched to a relative delay. In an isolated QA probe with an already due schedule and a six-second remaining window, seeds 100 and 101 each ran once and recorded different three-test orders. The next observation was idle. This probe is separate from the wall-clock rehearsal.
+
+TypeScript, lint, browser script syntax and 12 local tests passed. The development command rejected invalid IDs, a zero duration, stray resume arguments, tracked changes and an attempted 390-minute configuration before creating run state. The preflight reported the local tools and repository accessible and the Vortex connection and Cloud settings blocked.

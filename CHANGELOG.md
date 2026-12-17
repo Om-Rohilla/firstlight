@@ -27,3 +27,9 @@
 - Read recorded investigations through a loopback viewer and export a standalone HTML recording and Markdown summary.
 - Switch between the original trial, reverse order, isolated control and reduced pair. Inspect observed durations, commands, assertions and verification gaps.
 - Embed DM Sans and Inter for offline use.
+
+## 2026-12-17 · Timed development rehearsals
+
+- Added preflight, shift, resume and evidence commands with a single scheduler lock, an input fingerprint and a private event log.
+- Tested a due Omega interval with two real Vitest processes and a shortened deadline, plus expired schedule and journal export tests.
+- Reject qualification while the external gates and host approval are unresolved.
