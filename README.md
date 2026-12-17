@@ -4,11 +4,18 @@ Your overnight test reliability engineer.
 
 A test passes alone. After a particular neighbour, it fails. FirstLight is being built to answer two questions in the morning. Which order triggered the failure? What evidence says the fix is safe to review?
 
-**Project status** · Local Omega investigation, recovery and recorded playback are available for the booking sample. Patch approval and the qualifying run remain blocked. See the [evidence register](docs/SUBMISSION.md).
+**Project status** · The supervised local repair passed five replays and 20 held-out seeds across all six orders of the booking sample. [See the recorded trials](docs/rehearsal.json). Patch approval and qualification remain blocked. The implementation is on the [draft feature branch](https://github.com/Om-Rohilla/firstlight/pull/1). See the [evidence register](docs/SUBMISSION.md).
 
 ## Reproduce the controlled case
 
-Use Node 22.18 or newer and a Git checkout. Run these commands from the root.
+Use Node 22.18 or newer. To try the current implementation from a new directory, start with the feature branch.
+
+```sh
+git clone --branch feat/investigation https://github.com/Om-Rohilla/firstlight.git
+cd firstlight
+```
+
+Run these commands from the root.
 
 ```sh
 npm ci
@@ -128,3 +135,27 @@ The report embeds local Latin subsets of [DM Sans](docs/licenses/DM-Sans-OFL.txt
 Import this public repository via GitHub and use CI-based analysis. Disable automatic analysis to avoid duplicate scans. Keep the event gate unchanged. In GitHub Actions add repository variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` using the actual Cloud keys. Configure `SONAR_TOKEN` as a repository secret with analysis permission. This workflow targets the default EU region. It intentionally fails closed without configuration. Do not expose secrets to forks.
 
 In Tirion open `/config vortex`, sign in, select the same region, organization and project, then verify `tirion vortex status` from this checkout. Keep both Vortex results and the candidate Cloud analysis. See [setup references](docs/HACKATHON.md).
+
+## Configuration reference
+
+The [example](.env.example) lists the intended operating limits. The Node commands do not automatically load an environment file. Keep secrets out of the worktree, logs and terminal history.
+
+| Key | How it is used |
+| --- | --- |
+| `REPO` | The integration target is fixed to `Om-Rohilla/firstlight`. |
+| `BASE_BRANCH` | CI targets `main`. |
+| `TARGET_GLOB` | Reserved for discovery. Current experiments use explicit paths under `tests/fixtures`. |
+| `OMEGA_MODEL` | Local Ollama model for the workflow. Leave unset for `qwen3.5:9b`. Use the same model when resuming. |
+| `SONAR_PROJECT_KEY` | GitHub Actions variable from the bound Cloud project. |
+| `SONAR_ORGANIZATION` | GitHub Actions variable for the Cloud organization key. |
+| `SONAR_TOKEN` | GitHub Actions secret available only in the scan step. |
+| `TIRION_VORTEX_TOKEN` | Reserved. Use the interactive Tirion sign-in for Vortex. |
+| `TIRION_VORTEX_CLOUD` | Reserved. Select the Cloud region in Tirion. |
+| `TIRION_VORTEX_ORGANIZATION` | Reserved. Select the same organization as CI. |
+| `TIRION_VORTEX_PROJECT` | Reserved. Select the same project as CI. |
+| `RUN_MINUTES` | The 390-minute target is reserved. Supply a short development duration with `--minutes`. |
+| `POLL_MINUTES` | The development scheduler uses a fixed ten-minute cadence. |
+| `MAX_WRITERS` | The scheduler and repair commands share one writer lock. |
+| `MAX_PATCH_ATTEMPTS` | The worker loop permits at most two attempts. An unresolved intent stops it earlier. |
+| `MAX_MODEL_CALLS` | Target of 24 per shift. A shift-wide budget is still pending. |
+| `PUBLISH_DRAFTS` | Defaults to false. The local rehearsal has no remote publishing operation. |

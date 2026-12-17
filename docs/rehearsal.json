@@ -1,0 +1,359 @@
+{
+  "scope": "Local development only",
+  "qualification": "BLOCKED",
+  "gate": "BLOCKED",
+  "rehearsal": {
+    "revision": "7258820dc005fff594a72ad22d955dbd6f4d7c5e",
+    "attempts": 1,
+    "events": [
+      {
+        "utc": "2026-12-17T12:36:35.209Z",
+        "seq": 1,
+        "task": "shift",
+        "elapsedMs": 0,
+        "actor": "scheduler"
+      },
+      {
+        "utc": "2026-12-17T12:37:29.413Z",
+        "seq": 2,
+        "task": "checkpoint",
+        "elapsedMs": 54204,
+        "actor": "omega"
+      },
+      {
+        "utc": "2026-12-17T12:37:29.414Z",
+        "seq": 3,
+        "task": "idle",
+        "elapsedMs": 54205,
+        "actor": "scheduler"
+      },
+      {
+        "utc": "2026-12-17T12:46:35.284Z",
+        "seq": 4,
+        "task": "demo-01::seeds::seeds-20261217T124635Z",
+        "elapsedMs": 600075,
+        "actor": "investigator"
+      },
+      {
+        "utc": "2026-12-17T12:46:35.833Z",
+        "seq": 5,
+        "task": "demo-01::seeds::seeds-20261217T124635Z",
+        "elapsedMs": 600624,
+        "actor": "investigator"
+      },
+      {
+        "utc": "2026-12-17T12:46:35.835Z",
+        "seq": 6,
+        "task": "idle",
+        "elapsedMs": 600626,
+        "actor": "scheduler"
+      },
+      {
+        "utc": "2026-12-17T12:51:35.232Z",
+        "seq": 7,
+        "task": "finish",
+        "elapsedMs": 900023,
+        "actor": "scheduler"
+      }
+    ],
+    "sha256": {
+      "events.jsonl": "57d0cc44b2af5dbe4660cf55fbb98a13731f04a8ed8c3d6d9973fd3f995ead8e",
+      "report.md": "8bc8b76c035823e8c6789968a961746f725c4cd4799defaec9feb09162f271d8",
+      "report.html": "20ede2583adbb7cc9dcde72d62d154005dfaf9b18485025d9770240fcb2b1fdb"
+    }
+  },
+  "candidate": {
+    "revision": "27dffb14d576a0dae74571d0c5b633a0e7aa866a",
+    "worker": "succeeded",
+    "workerExit": 0,
+    "workerAttempts": 1,
+    "fixture": "tests/fixtures/candidate.spec.ts",
+    "baselineConfirmed": true,
+    "replayed": 5,
+    "heldOut": 20,
+    "distinctOrders": 6,
+    "checks": {
+      "typecheck": true,
+      "lint": true,
+      "test": true,
+      "coverage": true
+    },
+    "receipts": [
+      {
+        "seed": 1,
+        "started": "2026-12-17T17:10:17.305Z",
+        "durationMs": 284,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 1,
+        "started": "2026-12-17T17:10:17.597Z",
+        "durationMs": 287,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 1,
+        "started": "2026-12-17T17:10:17.892Z",
+        "durationMs": 288,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 1,
+        "started": "2026-12-17T17:10:18.188Z",
+        "durationMs": 289,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 1,
+        "started": "2026-12-17T17:10:18.485Z",
+        "durationMs": 283,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 900,
+        "started": "2026-12-17T17:10:21.056Z",
+        "durationMs": 273,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > other seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 901,
+        "started": "2026-12-17T17:10:21.337Z",
+        "durationMs": 271,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > prior booking",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 902,
+        "started": "2026-12-17T17:10:21.615Z",
+        "durationMs": 287,
+        "exit": 0,
+        "order": [
+          "order fixture > other seat",
+          "order fixture > available seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 903,
+        "started": "2026-12-17T17:10:21.911Z",
+        "durationMs": 357,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > other seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 904,
+        "started": "2026-12-17T17:10:22.278Z",
+        "durationMs": 324,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > prior booking",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 905,
+        "started": "2026-12-17T17:10:22.611Z",
+        "durationMs": 312,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > other seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 906,
+        "started": "2026-12-17T17:10:22.930Z",
+        "durationMs": 274,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 907,
+        "started": "2026-12-17T17:10:23.211Z",
+        "durationMs": 273,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 908,
+        "started": "2026-12-17T17:10:23.492Z",
+        "durationMs": 270,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 909,
+        "started": "2026-12-17T17:10:23.770Z",
+        "durationMs": 315,
+        "exit": 0,
+        "order": [
+          "order fixture > other seat",
+          "order fixture > prior booking",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 910,
+        "started": "2026-12-17T17:10:24.094Z",
+        "durationMs": 274,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > other seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 911,
+        "started": "2026-12-17T17:10:24.376Z",
+        "durationMs": 272,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 912,
+        "started": "2026-12-17T17:10:24.655Z",
+        "durationMs": 273,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 913,
+        "started": "2026-12-17T17:10:24.935Z",
+        "durationMs": 271,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 914,
+        "started": "2026-12-17T17:10:25.214Z",
+        "durationMs": 338,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 915,
+        "started": "2026-12-17T17:10:25.560Z",
+        "durationMs": 294,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 916,
+        "started": "2026-12-17T17:10:25.869Z",
+        "durationMs": 351,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > other seat",
+          "order fixture > available seat"
+        ]
+      },
+      {
+        "seed": 917,
+        "started": "2026-12-17T17:10:26.229Z",
+        "durationMs": 291,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > prior booking",
+          "order fixture > other seat"
+        ]
+      },
+      {
+        "seed": 918,
+        "started": "2026-12-17T17:10:26.528Z",
+        "durationMs": 281,
+        "exit": 0,
+        "order": [
+          "order fixture > available seat",
+          "order fixture > other seat",
+          "order fixture > prior booking"
+        ]
+      },
+      {
+        "seed": 919,
+        "started": "2026-12-17T17:10:26.817Z",
+        "durationMs": 284,
+        "exit": 0,
+        "order": [
+          "order fixture > prior booking",
+          "order fixture > available seat",
+          "order fixture > other seat"
+        ]
+      }
+    ]
+  }
+}

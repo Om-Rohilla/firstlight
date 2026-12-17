@@ -39,3 +39,9 @@
 - Added an isolated target, a scoped repair worker using Omega subagent sessions and an exact token comparison of proposed setup changes.
 - Added receipt-based verification of five original orders, twenty held-out seeds and the local toolchain.
 - Added the Omega tool journal alongside the existing SQLite experiment receipts.
+
+## 2026-12-17 · Development evidence
+
+- Recorded seven events across a 15-minute rehearsal and verified the original export digests on reopen.
+- Confirmed a local setup repair in a detached checkout. Two forced stops preserved the accepted patch and completed trials.
+- Documented which configuration values are active and which controls still require implementation or account access.

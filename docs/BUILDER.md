@@ -37,3 +37,13 @@ Tirion created the target from the baseline. A byte comparison confirmed that bo
 The local model builder and the supervised worker use the same zero-authentication Ollama profile. Session files and raw output remain private. The profile does not establish a Vortex connection. There is deliberately no command to push candidate branches or approve patches.
 
 A new SIGKILL drill with Omega's file tool journal on 17 December interrupted the experiment step after the original trial at 12:50:31.294 UTC. The next coordinator resumed through the final node. The retained Scout node and entire original trial compared equal to their pre-interruption values. Separately, an isolated investigation of the candidate confirmed the two-test reproduction, and the worktree guard rejected the primary checkout and a separate clone.
+
+## Timed run and interrupted repair
+
+The [development evidence](rehearsal.json) covers two independent runs on 17 December UTC. The revision in each section identifies the code used. Private ledgers, the candidate change, session data and model conversations stay local.
+
+At `7258820`, the scheduler ran from 12:36:35.209 to 12:51:35.232. The initial investigation took 54.204 seconds. The clock reached its first ten-minute interval, and two workers observed different orders with seeds 100 and 101. The seven events include two idle periods. A second writer was refused. After reopening the finished run and regenerating the report with the same code, SHA-256 matched for all three original exports. This 15-minute rehearsal cannot establish six-hour operation.
+
+At `27dffb1`, an Omega-supervised Tirion session changed only setup in a detached copy of the candidate fixture. The operator killed the coordinator after it saved the accepted file digest at 17:10:14.766 and again after the fifth trial at 17:10:18.769. Both restarts retained the worker result and all previously saved trial records. Reopening the finished case left the SQLite entries unchanged.
+
+All five original-order replays and the 20 held-out seeds passed with the same three test names. The 25 observations cover six distinct orders. Local type checking, lint, the full suite and coverage generation completed. The separate baseline fixture still reproduces the failure. No candidate was pushed. No Vortex or Cloud result is implied.
