@@ -1,4 +1,75 @@
 const runs = JSON.parse(el("data").textContent);
+
+// Poll root with no-store every 10s if origin is exactly http://127.0.0.1:4317
+if (location.origin === "http://127.0.0.1:4317") {
+  const status = document.createElement("div");
+  status.id = "status";
+  status.role = "status";
+  status.hidden = true;
+  el("updated").after(status);
+
+  let lastData = el("data").textContent;
+  const poll = async () => {
+    try {
+      const res = await fetch("/", { cache: "no-store" });
+      if (!res.ok) throw Error();
+
+      const text = await res.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(text, "text/html");
+      const newData = doc.getElementById("data")?.textContent ?? "";
+
+      status.hidden = true;
+      status.textContent = "";
+      if (newData !== lastData) {
+        if (!JSON.parse(newData).length || !JSON.parse(lastData).length)
+          return location.reload();
+        lastData = newData;
+        el("data").textContent = newData;
+
+        // Refresh history options with parsed run.id and their indexes
+        const newRuns = JSON.parse(newData);
+        const select = el("history");
+        const saved = select.selectedOptions[0]?.textContent;
+        select.replaceChildren();
+        newRuns.forEach((run, i) => select.add(new Option(run.id, String(i))));
+
+        // Retain selected id if it still exists
+        const selectedIndex = Array.from(select.options).findIndex(
+          (opt) => opt.textContent === saved,
+        );
+        if (selectedIndex !== -1 && newRuns[selectedIndex]) {
+          select.selectedIndex = selectedIndex;
+        }
+
+        // Call show() only on changes
+        show();
+
+        // If first run appeared from empty or last disappeared, reload
+        if (
+          newRuns.length === 0 &&
+          el("summary").textContent === "No runs yet"
+        ) {
+          location.reload();
+        } else if (
+          el("summary").textContent !== "No runs yet" &&
+          newRuns.length === 0
+        ) {
+          location.reload();
+        }
+
+        // Clear warning after successful poll
+        status.hidden = true;
+      }
+    } catch (e) {
+      status.textContent = "Offline · Showing the last saved recording.";
+      status.hidden = false;
+    }
+  };
+
+  window.setInterval(poll, 10000);
+}
+
 const select = el("history");
 select.replaceChildren();
 runs.forEach((run, i) => select.add(new Option(run.id, String(i))));
@@ -12,6 +83,7 @@ if (runs.length === 0) {
   select.onchange = show;
   show();
 }
+
 el("export").onclick = () => {
   const blob = new Blob(
     ["<!DOCTYPE html>" + document.documentElement.outerHTML],

@@ -2,6 +2,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import type { Finding } from "./investigate.js";
+import type { Trial } from "./trial.js";
+import type { Receipt } from "./journal.js";
 
 export function snapshots() {
   if (!existsSync(".state")) {
@@ -29,7 +31,25 @@ export function snapshots() {
 
       const lastStep =
         checkpoint.state.steps[checkpoint.state.steps.length - 1];
-      const updated = lastStep?.endedAt ?? entry.original.started;
+
+      const verification = read<Verification>(db, "verification");
+      const patch = read<string>(db, "patch");
+      const events = read<Receipt[]>(db, "events") ?? [];
+
+      if (
+        verification &&
+        (!patch ||
+          verification.patch !== patch ||
+          verification.example.sha !== entry.original.sha)
+      ) {
+        throw Error("Verification mismatch");
+      }
+
+      const updated =
+        events.at(-1)?.utc ??
+        verification?.example.started ??
+        lastStep?.endedAt ??
+        entry.original.started;
 
       results.push({
         id: filename.slice(0, -7),
@@ -42,7 +62,10 @@ export function snapshots() {
           startedAt,
           status,
         })),
-        finding: entry,
+        finding: { ...entry, patched: verification?.example },
+        patch,
+        verification,
+        events,
       });
     } finally {
       db.close();
@@ -62,6 +85,15 @@ interface Checkpoint {
       status: string;
     }>;
   };
+}
+
+interface Verification {
+  patch: string;
+  replayed: number;
+  heldOut: number;
+  distinctOrders: number;
+  example: Trial;
+  local: boolean;
 }
 
 function read<T>(db: DatabaseSync, k: string): T | undefined {

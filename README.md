@@ -85,7 +85,9 @@ npm run report -- --id rehearsal-01
 npm run dev
 ```
 
-Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The last view removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests. Refresh to read new checkpoints.
+Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The reduced pair removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests.
+
+The loopback page reads saved checkpoints every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Trial receipts** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording starts playback at the original first step.
 
 The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. The browser export includes the loaded history. Review test names, paths, commands and assertion text before sharing any export.
 
@@ -108,7 +110,10 @@ git worktree add --detach ../firstlight-case-01 HEAD
 npm --prefix ../firstlight-case-01 ci --ignore-scripts
 node dist/rehearse.js case-01 ../firstlight-case-01
 git -C ../firstlight-case-01 diff -- tests/fixtures/candidate.spec.ts
+npm run report -- --id case-01
 ```
+
+Select `case-01` in the viewer. Compare **Original** and **Patched** at the last step of seed 1. Open **Verification detail** to inspect the digest, actual trial counts and distinct orders. To repeat the patched command, run it inside the retained candidate worktree. The main checkout still contains the failing fixture.
 
 The worker gets a separate home directory under ignored state and a local, unauthenticated model profile. The supervisor disables environment inheritance. Its local sandbox sets the working directory and timeout. Tirion is restricted to reading and applying patches in the worktree. These controls depend on trusted installed programs and are insufficient isolation for arbitrary third-party code. Keep access credentials outside the checkout.
 
@@ -124,7 +129,7 @@ Use a trusted personal repository only. Running a test executes its code. The pr
 
 ## Attribution
 
-Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the application, configs and tests. See [builder evidence](docs/BUILDER.md).
+Om Rohilla owns the project. Codex (OpenAI) coordinates research, design, implementation briefs, review, QA, documentation and GitHub operations. ChatGPT supplied the conversation interface. Tirion CLI using Qwen 3.5 9B via local Ollama wrote the application, configs and tests. The existing Sourcery integration appended an automatic PR summary. See [builder evidence](docs/BUILDER.md).
 
 The report embeds local Latin subsets of [DM Sans](docs/licenses/DM-Sans-OFL.txt) and [Inter](docs/licenses/Inter-OFL.txt), distributed through Fontsource under the SIL Open Font License.
 

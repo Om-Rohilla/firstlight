@@ -45,3 +45,9 @@
 - Recorded seven events across a 15-minute rehearsal and verified the original export digests on reopen.
 - Confirmed a local setup repair in a detached checkout. Two forced stops preserved the accepted patch and completed trials.
 - Documented which configuration values are active and which controls still require implementation or account access.
+
+## 2026-12-17 · Patch comparison
+
+- Added a Patched replay from the actual verification trial and showed counts and the candidate file digest in both exports.
+- Added ten-second loopback refresh, an offline warning and schedule receipts in the viewer.
+- Checked that verification belongs to the recorded patch and failing revision.

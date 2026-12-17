@@ -18,7 +18,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Timed rehearsal | [15 minutes, one attempt, seven events](rehearsal.json) |
 | PENDING | Remote recovery | Lost PR receipt and pending Cloud check |
 | VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
-| PENDING | Live view and patch comparison | Require active schedule receipts and an independently tested candidate |
+| VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
+| PENDING | Live shift | In-flight work before first finding, remote check status and recovery indicators |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
 | BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
@@ -26,3 +27,12 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 ## Feedback notes to collect
 
 For each of Tirion and Omega, note a feature that helped, one difficulty with version and reproduction steps, and a missing capability. Include evidence of Vortex connection and permission behavior and Omega resume behavior. Redact all examples. The owner registers, records and submits.
+
+### Observations for the owner to check
+
+| Tool | Useful behavior | Reproduction and limitation | Suggested improvement |
+| --- | --- | --- | --- |
+| Tirion 0.5.0.983 with local Qwen 3.5 9B | Headless local edits and per-operation JSONL made it possible to check what changed and keep rejected drafts out of the build. | Ask the local model to patch several non-adjacent lines with a low request limit. A file operation can succeed before the session ends at the limit. Some drafts duplicated statements or used the wrong property. Model output and tool execution require separate checks. | Include an end-of-run list of paths actually changed, even on interruption, alongside the run outcome. |
+| Omega 1.4.2 | The workflow resumed from a recorded checkpoint and the CLI supervisor preserved a separate session identifier. | Stop the development coordinator after the first trial in an unfinished tool step. The step can run again. The trial ledger lets the application reuse its completed work. | Show a partial-batch example alongside the checkpoint recipe, including a crash between accepting an external effect and recording its receipt. |
+
+These are development observations. The owner still needs to supply their own feedback. There is no verified Vortex finding to report.

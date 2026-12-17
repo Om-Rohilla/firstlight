@@ -47,3 +47,11 @@ At `7258820`, the scheduler ran from 12:36:35.209 to 12:51:35.232. The initial i
 At `27dffb1`, an Omega-supervised Tirion session changed only setup in a detached copy of the candidate fixture. The operator killed the coordinator after it saved the accepted file digest at 17:10:14.766 and again after the fifth trial at 17:10:18.769. Both restarts retained the worker result and all previously saved trial records. Reopening the finished case left the SQLite entries unchanged.
 
 All five original-order replays and the 20 held-out seeds passed with the same three test names. The 25 observations cover six distinct orders. Local type checking, lint, the full suite and coverage generation completed. The separate baseline fixture still reproduces the failure. No candidate was pushed. No Vortex or Cloud result is implied.
+
+## Comparing a local candidate
+
+The first viewer drafts mixed TypeScript annotations into a browser script and used an incorrect field for the replay count. Browser syntax checking, strict compilation and a recording with the actual worker result exposed these issues. Tirion corrected the scripts. The first expanded digest overflowed its panel. A follow-up CSS edit allowed long receipts to wrap.
+
+In Chromium the baseline and reduced pair reached the same failed assertion, while the reverse order, isolated case and patched replay passed. All five views fit at 390, 768, 1280 and 1440 pixels. Switching to a run with no candidate hid the Patched control. The downloaded history supported offline keyboard navigation without external resources. A deliberate disconnection displayed a warning and reconnecting preserved the current step. A browser-only reorder test kept the selected run and reset playback to its first step.
+
+In a private copy of the completed case the snapshot reader rejected three individually checksummed changes. These were an altered verification digest, an altered example revision and an empty candidate digest. Authoritative evidence stayed untouched.

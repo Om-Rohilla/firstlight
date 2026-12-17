@@ -31,10 +31,26 @@ if (process.argv[2] === "report") {
     run.updated,
     run.phase,
     "Blocked. No patch approved.",
+    ...(run.patch ? ["Candidate SHA-256 " + run.patch] : []),
+    ...(run.verification?.local
+      ? [
+          "Replayed " +
+            run.verification.replayed +
+            " original replays, " +
+            run.verification.heldOut +
+            " held-out seeds, " +
+            run.verification.distinctOrders +
+            " distinct orders passed locally.",
+        ]
+      : []),
+    "Vortex and SonarQube Cloud still required.",
     "Confirmed " + run.finding.confirmed,
     t.sha,
     "Seed " + t.seed,
     failure,
+    ...run.events.map(
+      (e) => e.utc + " " + e.actor + " " + e.task + " " + e.detail,
+    ),
     t.command,
   ].join("\n\n");
 
