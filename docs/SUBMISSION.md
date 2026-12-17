@@ -16,7 +16,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Investigation recovery | [Actual SIGKILL rehearsal](BUILDER.md) |
 | VERIFIED | Patch and verification recovery | [Two SIGKILLs and retained receipts](BUILDER.md#timed-run-and-interrupted-repair) |
 | VERIFIED | Timed rehearsal | [15 minutes, one attempt, seven events](rehearsal.json) |
-| PENDING | Remote recovery | Lost PR receipt and pending Cloud check |
+| VERIFIED | Read-only PR observation recovery | [Interrupted read and fresh check](BUILDER.md#interrupted-github-observation) |
+| PENDING | Remote write and Cloud recovery | Lost PR creation receipt and live pending Cloud check |
 | VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
 | VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
 | PENDING | Live shift | In-flight work before first finding, remote check status and recovery indicators |

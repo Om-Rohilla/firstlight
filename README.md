@@ -141,6 +141,19 @@ Import this public repository via GitHub and use CI-based analysis. Disable auto
 
 In Tirion open `/config vortex`, sign in, select the same region, organization and project, then verify `tirion vortex status` from this checkout. Keep both Vortex results and the candidate Cloud analysis. See [setup references](docs/HACKATHON.md).
 
+### Inspect a current GitHub workflow
+
+Check out the exact head of an open FirstLight pull request with the HTTPS origin above. Authenticate GitHub CLI for read access. For the development PR, run these commands.
+
+```sh
+npm run build
+node dist/review.js 1
+```
+
+The command reads the PR and its checks twice. It exits nonzero for BLOCKED or PENDING. A failed or missing job, a skipped gate, changed references or a changed workflow all block the check. See [the policy](docs/ARCHITECTURE.md#observing-a-pull-request) for the requirements. If a check is still running, repeat the same command later. If no workflow step started, inspect the job annotation.
+
+This is a CI result for a published revision. An unpublished worktree has no corresponding PR check. The observer never publishes a candidate, approves it or merges it. Vortex, independent testing, a fresh Cloud result and human review are separate requirements.
+
 ## Configuration reference
 
 The [example](.env.example) lists the intended operating limits. The Node commands do not automatically load an environment file. Keep secrets out of the worktree, logs and terminal history.

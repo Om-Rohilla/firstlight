@@ -55,3 +55,9 @@ The first viewer drafts mixed TypeScript annotations into a browser script and u
 In Chromium the baseline and reduced pair reached the same failed assertion, while the reverse order, isolated case and patched replay passed. All five views fit at 390, 768, 1280 and 1440 pixels. Switching to a run with no candidate hid the Patched control. The downloaded history supported offline keyboard navigation without external resources. A deliberate disconnection displayed a warning and reconnecting preserved the current step. A browser-only reorder test kept the selected run and reset playback to its first step.
 
 In a private copy of the completed case the snapshot reader rejected three individually checksummed changes. These were an altered verification digest, an altered example revision and an empty candidate digest. Authoritative evidence stayed untouched.
+
+## Interrupted GitHub observation
+
+The [development PR](https://github.com/Om-Rohilla/firstlight/pull/1) was at `e2c0b7e` and main at `c68a49d`. During development of the checker on 17 December UTC, the operator killed the read-only child at 17:57:15.394 after it saved the PR refs and before it recorded a decision. The next invocation read the same PR refs and saved BLOCKED at 17:57:22.028. [Workflow run 50118772715](https://github.com/Om-Rohilla/firstlight/actions/runs/50118772715) returned a failed job with zero steps. No scanner result was available.
+
+This exercise covers recovery during observation of an existing PR. It did not create a PR, recover a remote write or observe a live pending Cloud analysis. Separate in-memory controls classified a running job as PENDING. Changing the IDs, attempt, workflow digest, PR state or either revision blocked that control. These checks do not provide a hosted pass.

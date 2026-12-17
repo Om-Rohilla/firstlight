@@ -51,3 +51,9 @@
 - Added a Patched replay from the actual verification trial and showed counts and the candidate file digest in both exports.
 - Added ten-second loopback refresh, an offline warning and schedule receipts in the viewer.
 - Checked that verification belongs to the recorded patch and failing revision.
+
+## 2026-12-17 · GitHub observation
+
+- Added a read-only checker for the open PR, current main, trusted workflow, latest run, job and required steps.
+- Added unit cases for changed references, closed PRs and non-passing gate steps.
+- Recovered an interrupted PR observation and confirmed that the failed job remains blocked.

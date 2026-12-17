@@ -24,3 +24,11 @@ This is the design contract. See [current status](SUBMISSION.md) for actual cove
 The shift coordinator holds an exclusive SQLite transaction on a separate lock file. It checks the Git head, tracked changes, lockfile, model name and Node version. Each recorded run has its own ledger. The timed loop asks Omega for the next ten-minute interval and uses the resulting epoch key plus the seed to look up trial receipts. The first pair uses seeds 100 and 101. A long sleep or a restart can miss an interval. Missed time does not count as work.
 
 Each update replaces the exported event log from the ledger through a temporary file and a rename. A confirmation may be written again if the process dies before advancing the cursor. The trial rows are reused. The evidence command compares event bytes, sequence, identity, times, duration, revision, a reconstructed HTML export and the Markdown revision. It checks local consistency. It cannot authenticate the machine or prove unattended operation.
+
+## Observing a pull request
+
+This read-only command is independent of the local patch rehearsal. It reads the existing PR, current main commit, workflow file, latest PR [workflow run](https://docs.github.com/en/rest/actions/workflow-runs) and corresponding [jobs](https://docs.github.com/en/rest/actions/workflow-jobs). It requires the local commit to equal the PR head. The trusted workflow blob is pinned to the reviewed version in this repository. A changed workflow requires a fresh review.
+
+The observer records intent in a private SQLite file, clears the previous result and records the observed PR number and revisions. It reads the remote data twice and checks the local revision again. An interrupted read can be repeated. On a failed query or disagreement it reports BLOCKED. A completed result captures run and job identifiers when available. A new invocation always queries GitHub again.
+
+The policy verifies the open PR, repository, branch, base, head, event, workflow, run attempt, unique job and required step conclusions. Only queued or running jobs and runs with matching identities and no conclusions can be PENDING. This command measures the CI workflow's result, including the step that waits for the Cloud gate. It cannot verify a local unpublished file, a Vortex analysis, a later commit or human approval. No result initiates publication or merging.
