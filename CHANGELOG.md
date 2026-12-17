@@ -33,3 +33,9 @@
 - Added preflight, shift, resume and evidence commands with a single scheduler lock, an input fingerprint and a private event log.
 - Tested a due Omega interval with two real Vitest processes and a shortened deadline, plus expired schedule and journal export tests.
 - Reject qualification while the external gates and host approval are unresolved.
+
+## 2026-12-17 · Supervised candidate rehearsal
+
+- Added an isolated target, a scoped repair worker using Omega subagent sessions and an exact token comparison of proposed setup changes.
+- Added receipt-based verification of five original orders, twenty held-out seeds and the local toolchain.
+- Added the Omega tool journal alongside the existing SQLite experiment receipts.

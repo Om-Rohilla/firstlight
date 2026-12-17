@@ -41,7 +41,7 @@ npm run test:recovery
 
 Use a fresh ID for each independent run. Repeat the demo with the same ID in the same unchanged checkout to resume or reopen it. Run one coordinator at a time. Keep the Git checkout clean and avoid changing files between attempts. The fingerprint covers HEAD, lockfile and model, and cannot detect all uncommitted edits. The database and raw agent messages in `.state/` are private. The recovery test exercises SIGKILL without a model.
 
-Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier currently provide advice. Neither can approve changes.
+Omega runs four local agent steps and a deterministic tool in sequence. The tool uses two concurrent workers, a repeated order, an isolated control and a reduced pair. A confirmed finding describes the original failure only. The coordinator and verifier provide advice during this recording. For a real candidate, use the separate repair rehearsal below. Local verification cannot approve changes.
 
 ## Rehearse the schedule
 
@@ -81,6 +81,31 @@ npm run dev
 Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The last view removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests. Refresh to read new checkpoints.
 
 The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. The browser export includes the loaded history. Review test names, paths, commands and assertion text before sharing any export.
+
+## Local repair contract
+
+The baseline is a fixed failing detector fixture. Keep the candidate as a separate path under tests/fixtures so the full suite can continue checking that the detector identifies a known failure. Reproduce the candidate itself before patching. Run the application from a trusted, clean checkout. Use a new detached worktree for each case and keep every repository credential out of the worker environment. No publishing credentials, general-purpose command execution or automatic merge. Consider this a development rehearsal while Vortex and Cloud are unavailable.
+
+For this one fixture, permit only a beforeEach that restores the clock and constructs a fresh service. Require the same test names, assertion tokens, inventory and file paths. Keep a single writer. Persist an intent before invoking Tirion, then the session ID, status and a digest of the accepted change. Leave ambiguous outcomes blocked. Retain the worktree so the owner can inspect the result.
+
+Use previously unseen seeds 900 through 919 and repeat the original seed five times. Require observed order equality on the five, with complete passing inventory on every trial. Record distinct permutations as a separate quantity. Run the full suite, type checking, lint and LCOV. Compare worktree contents again. An independent passing local challenge is insufficient for approval. Only fresh Vortex and SonarQube Cloud evidence on the exact revision can clear their respective gates.
+
+### Rehearsal setup
+
+Use an unused worktree path and a fresh case ID. The example is for a trusted personal checkout with a running local Ollama service. Resolve any tracked changes before you start. Check the path and revision in both checkouts. Never run this in a shared or untrusted project.
+
+```sh
+npm ci
+npm run build
+git worktree add --detach ../firstlight-case-01 HEAD
+npm --prefix ../firstlight-case-01 ci --ignore-scripts
+node dist/rehearse.js case-01 ../firstlight-case-01
+git -C ../firstlight-case-01 diff -- tests/fixtures/candidate.spec.ts
+```
+
+The worker gets a separate home directory under ignored state and a local, unauthenticated model profile. The supervisor disables environment inheritance. Its local sandbox sets the working directory and timeout. Tirion is restricted to reading and applying patches in the worktree. These controls depend on trusted installed programs and are insufficient isolation for arbitrary third-party code. Keep access credentials outside the checkout.
+
+Inspect the saved diff and results. Do not transfer a local rehearsal to main. If a worker may have written a change but completion was not recorded, investigate the worktree and session before any new attempt. An interruption after a confirmed worker result can be handled by reopening the same case and worktree on the same commit.
 
 ## Intended workflow
 

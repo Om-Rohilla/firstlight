@@ -29,3 +29,11 @@ Chromium exercised Original, Reverse, Isolated and Reduced at 390, 768, 1280 and
 The first local drafts used invalid filesystem methods and an absolute timestamp as the delay. Tirion separated validation from the coordinator, used a dedicated SQLite writer lock and switched to a relative delay. In an isolated QA probe with an already due schedule and a six-second remaining window, seeds 100 and 101 each ran once and recorded different three-test orders. The next observation was idle. This probe is separate from the wall-clock rehearsal.
 
 TypeScript, lint, browser script syntax and 12 local tests passed. The development command rejected invalid IDs, a zero duration, stray resume arguments, tracked changes and an attempted 390-minute configuration before creating run state. The preflight reported the local tools and repository accessible and the Vortex connection and Cloud settings blocked.
+
+## Candidate rehearsal design review
+
+Tirion created the target from the baseline. A byte comparison confirmed that both started with exactly the same contents. Initial drafts used five different seed values for the original order, failed to extend the loop to the unseen seeds and disabled several test cases. These drafts were rejected. The revised verifier uses five repetitions, then seeds 900 to 919. An active admission test has seven expectations including negative checks for skipped tests, weaker assertions, suppression text, artificial delay and retry text.
+
+The local model builder and the supervised worker use the same zero-authentication Ollama profile. Session files and raw output remain private. The profile does not establish a Vortex connection. There is deliberately no command to push candidate branches or approve patches.
+
+A new SIGKILL drill with Omega's file tool journal on 17 December interrupted the experiment step after the original trial at 12:50:31.294 UTC. The next coordinator resumed through the final node. The retained Scout node and entire original trial compared equal to their pre-interruption values. Separately, an isolated investigation of the candidate confirmed the two-test reproduction, and the worktree guard rejected the primary checkout and a separate clone.

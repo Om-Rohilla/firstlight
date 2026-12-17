@@ -36,6 +36,7 @@ export async function trial(
 ): Promise<Trial> {
   const validFiles = [
     "tests/fixtures/order.spec.ts",
+    "tests/fixtures/candidate.spec.ts",
     "tests/unit/booking.test.ts",
   ];
   if (!validFiles.includes(file)) throw new Error(`Invalid file: ${file}`);

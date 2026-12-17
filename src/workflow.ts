@@ -2,6 +2,7 @@ import {
   AgentWorkflowRunner,
   type AgentWorkflowCheckpoint,
   OmegaRuntime,
+  FileOmegaDurableTaskJournalStore,
   ToolRegistry,
   ProviderRegistry,
   createOllamaChatProvider,
@@ -18,7 +19,7 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
   const provider = createOllamaChatProvider({
     model: process.env.OMEGA_MODEL || "qwen3.5:9b",
     think: false,
-    numCtx: 8192,
+    numCtx: 32768,
   });
 
   const scout = agent({
@@ -59,6 +60,7 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
   tools.register(
     tool({
       name: "run_trials",
+      annotations: { idempotent: true },
       description: "Run isolated controls and order experiments",
       inputSchema: {},
       execute: async () => {
@@ -78,6 +80,10 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
     }),
   );
 
+  const journal = new FileOmegaDurableTaskJournalStore(
+    ".state/" + caseId + ".tools.jsonl",
+  );
+
   const runtime = new OmegaRuntime({
     tools,
     providers: new ProviderRegistry().register(provider),
@@ -85,6 +91,7 @@ export async function runWorkflow(db: Ledger, file: string, caseId: string) {
 
   const runner = new AgentWorkflowRunner({
     runtime,
+    journal: { runId: caseId, store: journal },
     agents: [scout.spec, investigator.spec, coordinator.spec, verifier.spec],
     onEvent: (event) => {
       if (event.kind === "workflow.checkpointed" && event.checkpoint) {
