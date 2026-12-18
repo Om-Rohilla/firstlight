@@ -97,13 +97,15 @@ This form only looks for an existing draft. It refuses an empty or ambiguous res
 
 ### Qualification remains blocked
 
-Do not start a qualifying run until external checks, recovery, power, budgets, owner approval and a frozen revision have been verified. The development CLI rejects long runs. These are the reserved command forms.
+Keep qualification disabled until the [release checks](docs/READINESS.md) and host preparation are complete. Development runs must be shorter than six hours. The only longer duration supported is 390 minutes, with a separate authorization for the exact run and commit. Leave both approval variables unset during development. These command forms are reserved for an authorized attempt.
 
 ```sh
 npm run shift -- --id night-01 --minutes 390
 npm run report -- --id night-01
 npm run verify:evidence -- --id night-01
 ```
+
+Never resume an interrupted qualifying attempt. Preserve the failed record and use a new ID after review and authorization. Local consistency checks cannot establish that nobody intervened.
 
 ## Read the Morning Report
 
@@ -203,7 +205,9 @@ The [example](.env.example) lists the intended operating limits. The Node comman
 | `TIRION_VORTEX_CLOUD` | Reserved. Select the Cloud region in Tirion. |
 | `TIRION_VORTEX_ORGANIZATION` | Reserved. Select the same organization as CI. |
 | `TIRION_VORTEX_PROJECT` | Reserved. Select the same project as CI. |
-| `RUN_MINUTES` | The 390-minute target is reserved. Supply a short development duration with `--minutes`. |
+| `RUN_MINUTES` | Supply the duration with `--minutes`. The environment value alone does not start a run. |
+| `FIRSTLIGHT_APPROVED_RUN` | Owner authorization for a single ID and frozen SHA. Leave unset for development. |
+| `FIRSTLIGHT_HOST_READY` | Manual acknowledgement of power, wake settings and preflight. Leave unset for development. |
 | `POLL_MINUTES` | The development scheduler uses a fixed ten-minute cadence. |
 | `MAX_WRITERS` | The demo, scheduler and repair commands share one writer lock per checkout. Reserve each run ID for one command. |
 | `MAX_PATCH_ATTEMPTS` | The worker loop permits at most two attempts. An unresolved intent stops it earlier. |

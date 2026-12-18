@@ -129,3 +129,11 @@ On 18 December the read-only scheduler observer queried PR 1 twice. It saved the
 Isolated checks on Node 22 and 26 covered a local-only run, an in-progress job, inconsistent reads, a failed request with a private diagnostic, a stale timestamp and completion. A separate check confirmed identical fingerprints for the same PR on resume. Switching or removing the PR changed the fingerprint. Eight malformed numbers were rejected.
 
 In Chromium, an isolated route supplied test responses from the progress reader. The panel showed two batches, the second attempt and four reserved model slots. It followed PENDING into a stale BLOCKED result and cleared on completion. Widths of 390, 768, 1280 and 1440 pixels had zero horizontal overflow in both states. These were local interface checks. Live recovery during a pending SonarQube analysis remains unverified.
+
+## Night run controls
+
+On 18 December the [authorization and main tests](../tests/unit/night.test.ts) rejected missing approval and a stale revision. In a separate read-only check, the public feature revision differed from main and the bootstrap main revision lacked the required analysis. Neither passed.
+
+Additional in-memory checks exercised the [main policy](../src/maincheck.ts) and [continuity checker](../src/continuity.ts) on Node 22.22.0 and 26.9.0. One matching control passed for each checker. Seventeen invalid workflow inputs were rejected, including a changed main commit, a mismatched run attempt, a different workflow file and missing, skipped or duplicated steps. Twenty-four invalid timing and receipt inputs were rejected, including a second attempt, excessive gap, missing trial, wrong seed and a reservation count above the limit.
+
+No simulated input was saved as run evidence. The actual fifteen-minute rehearsal still reports development evidence only. A qualifying run, human review of the log and current hosted analysis remain outstanding.

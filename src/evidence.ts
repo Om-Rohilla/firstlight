@@ -5,6 +5,7 @@ import { render } from "./render.js";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
+import { continuity } from "./continuity.js";
 const args = process.argv.slice(2);
 if (args.length !== 2 || args[0] !== "--id") {
   throw new Error("Usage: node evidence.ts --id <id>");
@@ -93,11 +94,18 @@ try {
     "HTML must include original SHA",
   );
 
-  console.log("VERIFIED development evidence");
+  if (shift.minutes >= 360) {
+    continuity(db, shift, data);
+    console.log(
+      "VERIFIED schedule consistency. Unattended operation requires independent review.",
+    );
+  } else console.log("VERIFIED development evidence");
   console.log(`Event count: ${data.length}`);
   console.log(`Duration: ${(lastElapsed / 1000).toFixed(2)}s`);
   console.log(`Attempts: ${shift.attempt}`);
-  console.log("Qualification BLOCKED");
+  console.log(
+    shift.minutes === 390 ? "Qualification PENDING" : "Qualification BLOCKED",
+  );
 } finally {
   db.close();
 }

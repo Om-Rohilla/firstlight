@@ -25,7 +25,7 @@ function inputs() {
       "BLOCKED. minutes must be a positive integer",
     );
     assert(
-      minutes < 360,
+      minutes < 360 || minutes === 390,
       "BLOCKED. Qualification requires owner approval, Vortex and Cloud checks",
     );
   } else {

@@ -35,6 +35,12 @@ The shift coordinator holds an exclusive SQLite transaction on a separate lock f
 
 Each update replaces the exported event log from the ledger through a temporary file and a rename. A confirmation may be written again if the process dies before advancing the cursor. The trial rows are reused. The evidence command compares event bytes, sequence, identity, times, duration, revision, a reconstructed HTML export and the Markdown revision. It checks local consistency. It cannot authenticate the machine or prove unattended operation.
 
+## Night run controls
+
+The 390-minute path has a separate, revision-specific preflight and cannot resume. Main must have the reviewed workflow file and a successful push run on the frozen commit, with a single verification job and every required step present once. The head of main is read again after the steps. The mandatory human review of Cloud and Vortex evidence remains separate. An authorized night shift runs the investigation and scheduled seed experiments. It cannot publish a patch.
+
+The night evidence checker requires the full 390 minutes, one attempt, a start and finish, at least 36 distinct scheduled pairs and a maximum gap of twelve minutes between records. It compares wall-clock and elapsed times, checks both trial receipts per pair against the file, seed, revision and run interval, and checks the reserved model slots. Failure blocks verification. Matching records still need review of the log, execution conditions and external quality results.
+
 ## Observing a pull request
 
 This read-only command is independent of the local patch rehearsal. It reads the existing PR, current main commit, workflow file, latest PR [workflow run](https://docs.github.com/en/rest/actions/workflow-runs) and corresponding [jobs](https://docs.github.com/en/rest/actions/workflow-jobs). It requires the local commit to equal the PR head. The trusted workflow blob is pinned to the reviewed version in this repository. A changed workflow requires a fresh review.

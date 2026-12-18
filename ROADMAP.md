@@ -17,6 +17,7 @@
 | VERIFIED | Investigation progress | [Saved Omega checkpoints in the viewer](docs/BUILDER.md#unfinished-investigations) before a finding and through completion |
 | VERIFIED | Shift monitoring | [Post-graph progress, read-only PR checks and stale warning](docs/BUILDER.md#following-checks-during-a-shift) |
 | PENDING | Live Cloud recovery | Recheck an interrupted observation while a real analysis is pending |
+| VERIFIED | Night run controls | [Authorization, main and duration checks](docs/BUILDER.md#night-run-controls) tested independently |
 | BLOCKED | Qualification | Owner approval, frozen revision and at least six continuous hours |
 | PENDING | Final review | Clean clone, verified links, short video and feedback |
 

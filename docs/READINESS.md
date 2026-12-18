@@ -17,6 +17,14 @@ If the job has zero steps, read its annotations before debugging the code. If an
 
 After a human review and authorized merge, confirm that the public default branch contains the implementation. Match the main push workflow, analysis revision and unchanged gate to the same commit. Record links to all three. Check that required checks are enforced before relying on branch protections.
 
+## Prepare the host
+
+Use a clean checkout at the verified main SHA with the local model downloaded. Run the recovery tests first, check the model budget and disk, connect reliable power and verify that the host stays awake. Confirm that all prompts have been resolved and the network is stable. Make sure there is time for 390 minutes of work and final review before the deadline. Keep publishing off.
+
+The owner must authorize the exact ID and full commit after these checks. Only then set `FIRSTLIGHT_APPROVED_RUN` to the ID joined to the lowercase full SHA with `@` and `FIRSTLIGHT_HOST_READY` to `yes` for that invocation. These are operator acknowledgements. They cannot measure physical power or authenticate the operator. Do not put them in an environment file.
+
+The coordinator checks its origin, working tree, revision, local model choice, doctor, recovery suite and latest successful main push workflow before it opens the run ledger. If any check fails, keep the gate closed. Once the run starts, do not touch the coordinator, checkout, inputs or host. Keep the stop-and-restart demonstration entirely separate.
+
 ## Collect the entry
 
 - Record the public repository, exact main revision and SonarQube project URL. Confirm anonymous visitors can open them.

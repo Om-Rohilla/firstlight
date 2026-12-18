@@ -6,7 +6,7 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | --- | --- | --- |
 | VERIFIED | Rules and scoring | [Event review](HACKATHON.md) |
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
-| VERIFIED | Public feature history and local build at `5b55dfb` | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone with cached npm install, 23 tests and local secret scan |
+| VERIFIED | Public feature history and local build | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone of `9653b84` with 26 tests and a separate local secret scan |
 | VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
 | VERIFIED | Local Omega and parallel trials | [Smoke run](omega-investigation.json) and isolated concurrent pair |
 | VERIFIED | Local recall and bounded requests | [Independent trials with confirmed recall](BUILDER.md#independent-investigations-with-memory) and [limit checks](BUILDER.md#local-run-boundaries) |
@@ -26,7 +26,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Investigation progress | [Checkpoint replay in Chromium](BUILDER.md#unfinished-investigations) and isolated reader tests |
 | VERIFIED | Scheduler monitoring | [Read-only PR observation and browser checks](BUILDER.md#following-checks-during-a-shift). A stale timestamp prompts inspection, it cannot prove process death. |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
-| BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |
+| VERIFIED | Night run controls | [Main and timing refusal cases](BUILDER.md#night-run-controls). See the [release checklist](READINESS.md). |
+| BLOCKED | ≥6 hours of autonomous work | Passing hosted preflight, authorization and a real uninterrupted log are outstanding |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
 
 ## Feedback notes to collect

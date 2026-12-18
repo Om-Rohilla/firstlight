@@ -7,7 +7,9 @@ import { record, flush, type Shift } from "./journal.js";
 import { runWorkflow } from "./workflow.js";
 import { epochs } from "./epochs.js";
 
+import { preflight } from "./night.js";
 const { mode, id, minutes, sha, fingerprint } = inputs();
+if (mode === "shift" && minutes === 390) preflight(id, sha);
 mkdirSync(".state", { recursive: true });
 
 const lock = new DatabaseSync(".state/writer.lock");
@@ -40,7 +42,11 @@ try {
     };
   }
 
-  if (!s || s.fingerprint !== fingerprint || s.minutes >= 360)
+  if (
+    !s ||
+    s.fingerprint !== fingerprint ||
+    (s.minutes >= 360 && (mode !== "shift" || minutes !== 390))
+  )
     throw new Error("Invalid state");
 
   // ONE shared block for both modes
@@ -49,7 +55,13 @@ try {
   } else {
     s.attempt++;
     db.set("shift", s);
-    record(db, s, "scheduler", mode, "Development run");
+    record(
+      db,
+      s,
+      "scheduler",
+      mode,
+      minutes === 390 ? "Authorized night run" : "Development run",
+    );
 
     const checkpoint = db.get<{ phase: string }>("checkpoint");
     if (checkpoint?.phase !== "finished") {
@@ -59,7 +71,13 @@ try {
     }
 
     await epochs(db, s);
-    record(db, s, "scheduler", "finish", "Rehearsal ended");
+    record(
+      db,
+      s,
+      "scheduler",
+      "finish",
+      minutes === 390 ? "Night run ended" : "Rehearsal ended",
+    );
     s.finished = true;
     db.set("shift", s);
   }
