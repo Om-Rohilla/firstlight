@@ -113,3 +113,11 @@ The drill made no GitHub request. The [development PR](https://github.com/Om-Roh
 On 18 December, npm reported two low-severity entries connected to [GHSA-w73w-hhm4-q25p](https://github.com/advisories/GHSA-w73w-hhm4-q25p). The pinned scanner depended on node-forge 1.4.3. Tirion scoped an override to the scanner, and npm regenerated the lockfile with node-forge 1.4.5. The scanner remains at 5.1.0. Review the override again on the next scanner upgrade.
 
 The full npm audit returned zero findings. A separate installation with Node 22.22.0 and npm 10.9.4 resolved the patched version. The scanner loaded its CLI help. Type checks, lint and all 25 existing tests passed in that checkout. This checks local compatibility. The [release checks](READINESS.md) still require a hosted analysis on the actual revision.
+
+## Candidate identity and draft request
+
+In a disposable local Git repository with pushing disabled, the verifier checked a commit object containing the original Tirion patch against a backup of the repair ledger. The exact blob matched. A different revision, mismatched digest, changed file or base in the receipt, failed local flag or incomplete challenge counts blocked it. The original detached repair remained untouched.
+
+On Node 22.22.0 and 26.9.0, five invalid argument combinations failed before network access. The adapter refused a full result page, a changed base or head, a branch move during lookup and an empty read-only result. A simulated timeout after creation caused one call across two attempts. A separate transport simulation checked the GitHub CLI arguments and JSON body. It counted 27 reads and one simulated write over a missing lookup, creation and two subsequent lookups.
+
+The actual GitHub reads found development PR 1 with head `791811f` and base `c68a49d`. A separate observer recorded the [workflow run](https://github.com/Om-Rohilla/firstlight/actions/runs/50228416919) as BLOCKED. The job had no steps. The development PR is unrelated to the private repair. No candidate was uploaded or created on GitHub.

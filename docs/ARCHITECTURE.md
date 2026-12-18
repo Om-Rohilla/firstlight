@@ -45,4 +45,8 @@ The local recovery exercise covers the gap between a successful external operati
 
 The lookup must return the complete set of candidates for the branch, including closed requests. Only one open draft in the same repository is acceptable. Its source branch must be `firstlight/<case-id>`, its destination must be `main` and both SHAs must match. The description must include one line containing only the case marker, for example `<!-- firstlight:sample -->`. Any prior receipt must refer to the same PR number.
 
-The test supplies local functions for creation and lookup. There is no production GitHub write adapter. Recovering the number proves neither a quality gate result nor approval.
+The [GitHub adapter](../src/connect.ts) uses the [pull request API](https://docs.github.com/en/rest/pulls/pulls). It queries all states for the owner and branch. It refuses a full 100-item page because additional matches might exist. It reads both branch tips before and after lookup and again just before a requested write. GitHub can still change between reads. A post-write disagreement leaves the intent in place and blocks further creation.
+
+The [command](../src/publish.ts) holds the checkout writer lock and uses the repair ledger. It requires a candidate commit with exactly one parent, the verified repair base. Only a modification of the fixture may appear in its diff. The raw Git blob must hash to the accepted patch and match the saved local verification. The remote main and candidate branch must match these commits. The worker never receives the publisher's credentials.
+
+The tests use local functions for creation and lookup. Live candidate creation requires explicit owner opt-in. Recovering a number proves neither a quality gate result nor approval.

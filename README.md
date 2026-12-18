@@ -74,6 +74,16 @@ Run `npm run test:recovery` on a system with SIGKILL support. Alongside the inte
 
 The [draft recovery contract](docs/ARCHITECTURE.md#recovering-a-draft-number) uses a local test double. This command cannot publish an actual patch. The existing development PR and the hosted gate require separate checks.
 
+### Look up an authorized candidate
+
+Keep publication off during local rehearsals. The separate draft command requires an owner-reviewed repair that has already been committed and pushed to `firstlight/<case-id>`. The base must still be the current main commit. The local checkout must contain the commit object and the original verification ledger. Use the full 40-character SHA and the original case ID.
+
+```sh
+node dist/publish.js "$CASE_ID" "$CANDIDATE_SHA"
+```
+
+This form only looks for an existing draft. It refuses an empty or ambiguous result. Creating a draft requires separate permission for that specific patch, the environment setting `PUBLISH_DRAFTS=true` and the additional flag `--create`. The command cannot push a branch, mark a draft ready or merge. If a write times out, inspect GitHub and the saved intent. Use the lookup command to recover a matching draft number. Keep the ledger intact.
+
 ### Qualification remains blocked
 
 Do not start a qualifying run until external checks, recovery, power, budgets, owner approval and a frozen revision have been verified. The development CLI rejects long runs. These are the reserved command forms.
@@ -186,4 +196,4 @@ The [example](.env.example) lists the intended operating limits. The Node comman
 | `MAX_WRITERS` | The demo, scheduler and repair commands share one writer lock per checkout. Reserve each run ID for one command. |
 | `MAX_PATCH_ATTEMPTS` | The worker loop permits at most two attempts. An unresolved intent stops it earlier. |
 | `MAX_MODEL_CALLS` | Each run has 24 request slots. Omega reserves one per request. A Tirion attempt reserves six up front. Failed requests and unused reservations still count. |
-| `PUBLISH_DRAFTS` | Defaults to false. The local rehearsal has no remote publishing operation. |
+| `PUBLISH_DRAFTS` | Defaults to false. Only the separate draft command with explicit opt-in can create a draft. |
