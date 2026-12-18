@@ -21,7 +21,7 @@
     "doctor": "npm run build && node dist/doctor.js",
     "verify:evidence": "npm run build && node dist/evidence.js",
     "report": "npm run build && node dist/server.js report",
-    "test:ui": "node --check web/details.js && node --check web/report.js && node --check web/replay.js && node --check web/start.js"
+    "test:ui": "node --check web/details.js && node --check web/report.js && node --check web/replay.js && node --check web/start.js && node --check web/activity.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

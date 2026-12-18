@@ -17,6 +17,8 @@ Persist the Omega checkpoint before advancing the workflow. Store checksummed st
 
 One evidence model feeds a read-only loopback application and standalone Markdown and HTML. Escape untrusted strings and restrict links. Separate recorded playback from live progress. Retain private state outside Git. Publish only inspected, redacted evidence.
 
+The loopback viewer also requests `GET /activity` for unfinished graph checkpoints. A read transaction groups a case's checkpoint, trial receipts, scheduler attempt and model reservations. Only a checkpoint with a matching run ID contributes a row. The next node comes from Omega's saved schedule. Process liveness and remote check progress cannot be inferred from that record. The offline viewer removes the progress panel.
+
 This is the design contract. See [current status](SUBMISSION.md) for actual coverage.
 
 ## Development schedule

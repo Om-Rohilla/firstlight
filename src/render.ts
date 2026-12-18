@@ -27,6 +27,7 @@ export function render(runs: unknown[]): string {
     text("web/replay.js"),
     text("web/report.js"),
     text("web/start.js"),
+    text("web/activity.js"),
   ].join("\n;\n");
   const safeJson = JSON.stringify(runs).replaceAll("<", "\\u003c");
 

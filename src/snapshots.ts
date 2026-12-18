@@ -96,7 +96,7 @@ interface Verification {
   local: boolean;
 }
 
-function read<T>(db: DatabaseSync, k: string): T | undefined {
+export function read<T>(db: DatabaseSync, k: string): T | undefined {
   const row = db.prepare("SELECT body,digest FROM entries WHERE k=?").get(k) as
     | { body: string; digest: string }
     | undefined;

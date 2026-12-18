@@ -71,3 +71,31 @@ The memory check read two actual confirmed findings from the timed investigation
 The local Node 22.22.0 compatibility check used the version pinned in the Actions workflow. The isolated test passed. Seed 1 ran the earlier booking before the availability test and failed at that test. Seed 3 reversed the order and passed. A local macOS check cannot establish a hosted Linux workflow result.
 
 A separate budget check substituted a failing transport in a temporary ledger. Six slots each for two workers and 12 failed requests exhausted the 24-slot ceiling. Two database reopens preserved the count. The next worker and model request were refused before dispatch. This exercise used no network calls. The same checks ran under Node 22.22.0 and 26.9.0.
+
+## Independent investigations with memory
+
+A fresh clone of [5b55dfb](https://github.com/Om-Rohilla/firstlight/commit/5b55dfbfd988f8385393b61383e2d4c6a120eab5) passed a cached install, type checking, lint, browser script syntax, 23 tests and the separate recovery test. Local line coverage was 163 of 642 lines. The [hosted workflow](https://github.com/Om-Rohilla/firstlight/actions/runs/50124524589) failed before any step ran.
+
+Two local Omega runs used Node 22.22.0 on 17 December 2026 UTC. Both completed all seven workflow steps. The typed experiment tool returned the matching case ID and the actual observed order. Each of the five trial receipts matched the corresponding trial in the saved finding. The raw responses are private and advisory.
+
+| Run | Start | End | Prior signatures | Request slots | First trial start |
+| --- | --- | --- | ---: | ---: | --- |
+| first-pass | 18:21:37.464 | 18:23:47.274 | 0 | 4 | 18:23:02.326 |
+| second-pass | 18:23:50.585 | 18:24:40.155 | 1 | 4 | 18:24:06.871 |
+
+Each run recorded exits 1, 0, 1, 0 and 1 for the original, reverse, repeat, isolated and reduced trials respectively. Every trial had a new start time compared with its counterpart. The second run received exactly the one signature saved by the first. Reopening the second ID reported completion with the same four reservations and the memory file retained its SHA-256 digest.
+
+## Unfinished investigations
+
+On 18 December UTC, the viewer was exercised with SQLite backups taken during the first investigation above. The checks used separate copies of the actual run and a private loopback server. The sequence below describes recorded checkpoints. It does not measure process liveness or unattended work.
+
+| Checkpoint | Next step | Trial receipts | Model reservations |
+| ---: | --- | ---: | ---: |
+| 0 | scout | 0 | 1 |
+| 1 | experiment | 0 | 1 |
+| 2 | diagnose | 5 | 2 |
+| 4 | challenge | 5 | 4 |
+
+The API returned only progress fields. An incorrect host, POST method, unexpected path and query string all received 404. The reader excluded a mismatched run ID, an invalid checkpoint checksum and a finished workflow. No original ledger was modified in these tests.
+
+The first browser pass exposed a conflicting empty state. The corrected panel hid that message before a finding, survived a network interruption, followed the observed checkpoints and cleared on completion. Chromium tested widths of 390, 768, 1280 and 1440 pixels. The final phone view kept the run ID on its own line. The empty directory check restored the start command and hid export.

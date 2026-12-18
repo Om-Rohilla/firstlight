@@ -89,7 +89,9 @@ npm run dev
 
 Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The reduced pair removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests.
 
-The loopback page reads saved checkpoints every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Trial receipts** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording starts playback at the original first step.
+The loopback page checks for unfinished Omega workflows every three seconds. **Checking test order** lists the run ID, next scheduled step, last checkpoint time, saved trial count and model request reservations. A checkpoint can outlive its process. If progress stops, inspect the coordinator before resuming the same ID. A finished graph disappears from this panel even if a separate repair or scheduling step continues.
+
+The report history refreshes every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Trial receipts** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording starts playback at the original first step.
 
 The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. The browser export includes the loaded history. Review test names, paths, commands and assertion text before sharing any export.
 

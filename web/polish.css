@@ -274,6 +274,21 @@ details[open] summary ~ * {
     grid-column: 1/-1;
   }
 }
+#activity.panel {
+  margin-top: 32px;
+  line-height: 1.85;
+  padding: clamp(20px, 4vw, 48px);
+  color: #234047;
+  background: linear-gradient(100deg, #fff5ec, #ffedcf);
+}
+#activity::first-line {
+  font-family: "DM Sans", sans-serif;
+  color: #14232b;
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
 #receipts,
 #evidence {
   overflow-wrap: anywhere;

@@ -59,10 +59,11 @@ if (process.argv[2] === "report") {
   process.exit(0);
 }
 
+import { activity } from "./activity.js";
 createServer((req, res) => {
   if (
     req.method !== "GET" ||
-    req.url !== "/" ||
+    (req.url !== "/" && req.url !== "/activity") ||
     req.headers.host !== "127.0.0.1:4317"
   ) {
     res.statusCode = 404;
@@ -72,6 +73,12 @@ createServer((req, res) => {
 
   let page;
   try {
+    if (req.url === "/activity") {
+      res.setHeader("Cache-Control", "no-store");
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify(activity()));
+      return;
+    }
     page = render(snapshots());
   } catch {
     res.statusCode = 500;

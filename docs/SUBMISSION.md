@@ -6,9 +6,10 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | --- | --- | --- |
 | VERIFIED | Rules and scoring | [Event review](HACKATHON.md) |
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
-| VERIFIED | Public feature history and local build at `27dffb1` | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone with cached npm install, 13 tests and local secret scan |
+| VERIFIED | Public feature history and local build at `5b55dfb` | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone with cached npm install, 23 tests and local secret scan |
 | VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
 | VERIFIED | Local Omega and parallel trials | [Smoke run](omega-investigation.json) and isolated concurrent pair |
+| VERIFIED | Local recall and bounded requests | [Independent trials with confirmed recall](BUILDER.md#independent-investigations-with-memory) and [limit checks](BUILDER.md#local-run-boundaries) |
 | VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | VERIFIED | Supervised local patch and independent challenge | [Five replays, 20 unseen seeds, six orders](rehearsal.json) and local checks |
 | BLOCKED | Approval | No verified Vortex or Cloud analysis of the change |
@@ -20,7 +21,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | PENDING | Remote write and Cloud recovery | Lost PR creation receipt and live pending Cloud check |
 | VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
 | VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
-| PENDING | Live shift | In-flight work before first finding, remote check status and recovery indicators |
+| VERIFIED | Investigation progress | [Checkpoint replay in Chromium](BUILDER.md#unfinished-investigations) and isolated reader tests |
+| PENDING | Live shift | Scheduler after the graph, remote check status and interruption detection |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
 | BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
