@@ -38,3 +38,11 @@ This read-only command is independent of the local patch rehearsal. It reads the
 The observer records intent in a private SQLite file, clears the previous result and records the observed PR number and revisions. It reads the remote data twice and checks the local revision again. An interrupted read can be repeated. On a failed query or disagreement it reports BLOCKED. A completed result captures run and job identifiers when available. A new invocation always queries GitHub again.
 
 The policy verifies the open PR, repository, branch, base, head, event, workflow, run attempt, unique job and required step conclusions. Only queued or running jobs and runs with matching identities and no conclusions can be PENDING. This command measures the CI workflow's result, including the step that waits for the Cloud gate. It cannot verify a local unpublished file, a Vortex analysis, a later commit or human approval. No result initiates publication or merging.
+
+## Recovering a draft number
+
+The local recovery exercise covers the gap between a successful external operation and saving its result. Keep one writer and use a separate ledger for each immutable target. Before creation, persist the case ID, expected branch, head SHA and main SHA. Check existing drafts first. When an intent is already present, a missing draft blocks recovery. The caller must investigate an ambiguous write before any new attempt.
+
+The lookup must return the complete set of candidates for the branch, including closed requests. Only one open draft in the same repository is acceptable. Its source branch must be `firstlight/<case-id>`, its destination must be `main` and both SHAs must match. The description must include one line containing only the case marker, for example `<!-- firstlight:sample -->`. Any prior receipt must refer to the same PR number.
+
+The test supplies local functions for creation and lookup. There is no production GitHub write adapter. Recovering the number proves neither a quality gate result nor approval.

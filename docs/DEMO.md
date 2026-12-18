@@ -21,3 +21,7 @@ Install the dependencies, start Ollama with the local model in the README and ch
 Use a spare development run only. The rehearsal prints a coordinator PID. Check that PID again before sending SIGKILL. Wait for the patch digest or a later trial line and terminate just that coordinator. A child that was already running may finish. Keep the same revision, case ID and worktree. After resuming, compare the original patch digest, the worker session identifier and the started times and recorded results for each completed trial. Inspect the re-opened worktree with Git. The current process can revisit cached trial indices. The journaled timestamps show which operations were reused.
 
 An interrupted worker with an intent but no durable result remains blocked for inspection. A child process exit alone cannot satisfy the verification checks. A successful local challenge leaves the Cloud, Vortex and human review gates outstanding.
+
+### Demonstrating a lost receipt
+
+Run `npm run test:recovery -- --reporter=verbose`. Label the draft case **Local simulation** on screen. The child writes an exclusive local file and sends SIGKILL to itself. Show the assertions for a saved intent, a missing number, blocked retry, recovered number and zero additional creation calls. Keep this exercise separate from any live GitHub or SonarQube footage.

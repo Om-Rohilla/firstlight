@@ -8,6 +8,8 @@
 | VERIFIED | Single writer | Demo, shift and repair refuse the same lock and reject IDs reserved by either other command |
 | VERIFIED | Scoped recall and model limits | [Two independent runs, ten trial receipts and a persistent limit](docs/BUILDER.md#independent-investigations-with-memory) |
 | VERIFIED | Local repair | Restricted Tirion patch, [independent trials](docs/rehearsal.json) and recovery |
+| VERIFIED | Lost draft receipt simulation | [SIGKILL after a local write](docs/BUILDER.md#lost-draft-receipt-simulation), no repeat creation |
+| PENDING | Candidate publishing | Opt-in adapter and live recovery test after authorization |
 | BLOCKED | Review | Vortex analysis and fresh Cloud gate on the exact revision |
 | VERIFIED | Recorded Morning Report | Standalone HTML and Markdown, replay and two responsive browser passes |
 | VERIFIED | Candidate comparison | Local challenge results, replay, export and loopback refresh |

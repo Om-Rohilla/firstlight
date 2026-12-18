@@ -11,7 +11,7 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit && tsc --noEmit --strict --skipLibCheck --target es2023 --module nodenext tests/unit/*.ts tests/fixtures/*.ts vitest.config.ts trial.config.ts",
     "lint": "eslint src sample tests",
-    "test:recovery": "npm run build && vitest run tests/unit/recovery.test.ts",
+    "test:recovery": "npm run build && vitest run tests/unit/recovery.test.ts tests/unit/draft.test.ts",
     "test": "npm run build && vitest run",
     "coverage": "npm run build && vitest run --coverage",
     "demo": "npm run build && node dist/run.js",

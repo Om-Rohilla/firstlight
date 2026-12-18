@@ -57,3 +57,9 @@
 - Added a read-only checker for the open PR, current main, trusted workflow, latest run, job and required steps.
 - Added unit cases for changed references, closed PRs and non-passing gate steps.
 - Recovered an interrupted PR observation and confirmed that the failed job remains blocked.
+
+## 2026-12-18 · Investigation progress and recovery
+
+- Added repository-scoped failure signatures, a single writer across three entry points and a persistent 24-request limit per run.
+- Show unfinished Omega checkpoints and trial counts in the Morning Report before a finding exists.
+- Added a local lost-receipt simulation with SIGKILL and draft identity checks. Candidate publishing remains off.

@@ -68,6 +68,12 @@ Use a new ID for every independent rehearsal. Leave the revision and environment
 
 The event checker tests internal consistency. Someone with write access to the ledger can replace local data. The command cannot prove unattended operation, account ownership or a hosted gate.
 
+### Reproduce a lost draft receipt locally
+
+Run `npm run test:recovery` on a system with SIGKILL support. Alongside the interrupted investigation, the draft test starts a child process with its own temporary ledger. The child records its intent, writes a local file to simulate the remote effect and terminates before recording a PR number. The restarted coordinator must refuse to retry creation while the effect is uncertain. The test then supplies one matching draft and checks that the recovered number is durable.
+
+The [draft recovery contract](docs/ARCHITECTURE.md#recovering-a-draft-number) uses a local test double. This command cannot publish an actual patch. The existing development PR and the hosted gate require separate checks.
+
 ### Qualification remains blocked
 
 Do not start a qualifying run until external checks, recovery, power, budgets, owner approval and a frozen revision have been verified. The development CLI rejects long runs. These are the reserved command forms.

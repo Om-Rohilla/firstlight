@@ -99,3 +99,11 @@ On 18 December UTC, the viewer was exercised with SQLite backups taken during th
 The API returned only progress fields. An incorrect host, POST method, unexpected path and query string all received 404. The reader excluded a mismatched run ID, an invalid checkpoint checksum and a finished workflow. No original ledger was modified in these tests.
 
 The first browser pass exposed a conflicting empty state. The corrected panel hid that message before a finding, survived a network interruption, followed the observed checkpoints and cleared on completion. Chromium tested widths of 390, 768, 1280 and 1440 pixels. The final phone view kept the run ID on its own line. The empty directory check restored the start command and hid export.
+
+## Lost draft receipt simulation
+
+The [recovery test](../tests/unit/draft.test.ts) invokes the compiled coordinator in a child process. It uses a temporary file for the external operation. The child sends itself SIGKILL immediately after writing that file. The test checks that the file exists, the target survived in SQLite and no draft number was recorded. A missing lookup must throw. A later matching result supplies the number without calling the creation function again.
+
+On 18 December UTC a separate local exercise used an append-only file to count writes. On Node 22.22.0 and 26.9.0 the file contained one record, the restart made zero further creation calls and a second reopen retained the same draft number. Eighteen negative lookup cases covered missing or multiple results, draft state, number, marker, repository, branches and revisions. A changed target or changed receipt also blocked recovery. During development, these checks exposed a whitespace mismatch in the marker and an ambiguous description with markers for two cases. Tirion corrected both.
+
+The drill made no GitHub request. The [development PR](https://github.com/Om-Rohilla/firstlight/pull/1) is separate. Live candidate publishing, Cloud analysis and recovery from a real remote write remain unverified.
