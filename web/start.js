@@ -75,18 +75,26 @@ select.replaceChildren();
 runs.forEach((run, i) => select.add(new Option(run.id, String(i))));
 if (runs.length === 0) {
   el("summary").textContent = "No runs yet";
-  el("updated").textContent = "Run npm run demo -- morning-01";
+  el("updated").textContent = "Start a recording with npm run demo -- morning-01";
   document
     .querySelectorAll(".grid,.rail,details,#export,#history")
     .forEach((n) => (n.hidden = true));
 } else {
   select.onchange = show;
+  const savedRun = Number(document.documentElement.dataset.run);
+  if (Number.isInteger(savedRun) && savedRun >= 0 && savedRun < runs.length) {
+    select.selectedIndex = savedRun;
+  }
   show();
 }
 
 el("export").onclick = () => {
+  const snapshot = document.documentElement.cloneNode(true);
+  snapshot.querySelector("#activity")?.remove();
+  snapshot.querySelector("#status")?.remove();
+  snapshot.dataset.run = String(select.selectedIndex);
   const blob = new Blob(
-    ["<!DOCTYPE html>" + document.documentElement.outerHTML],
+    ["<!DOCTYPE html>" + snapshot.outerHTML],
     { type: "text/html" },
   );
   const a = document.createElement("a");

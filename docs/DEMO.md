@@ -3,7 +3,7 @@
 | Seconds | Capture |
 | --- | --- |
 | 0–15 | Start with the test that passed alone. Show the recorded failing order. |
-| 15–48 | Show genuine Tirion development, Vortex analysis and a real correction if available. |
+| 15–48 | Show a real Tirion edit and the change from 16 SonarQube findings on `8eabc58` to zero on `854d762`. Identify both PR revisions. |
 | 48–78 | Follow Scout into two Investigator trials. Show control, signature and revision. |
 | 78–111 | In a separate rehearsal, show a saved trial, terminate the coordinator mid-batch and resume. Compare operation IDs. |
 | 111–141 | Follow the scoped Tirion patch and independent challenge. Open the actual revision and Cloud check. |

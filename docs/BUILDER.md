@@ -147,3 +147,17 @@ The coordinator returned these findings to local Tirion. Its edits use explicit 
 Some local model drafts introduced mistakes, including a recursive refresh and malformed cleanup. Review and strict compilation caught them. The [tool index](tirion.jsonl) preserves successful writes even when an individual session was cancelled or hit its step limit. Subsequent Tirion edits corrected the drafts. The final file digests were compared with the last tool receipts.
 
 The [main analysis](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) covered only the bootstrap revision. Tirion's setup reported that the organization had Vortex disabled. Neither a working Cloud connection nor a local test result establishes candidate approval.
+
+The [automatic PR check](https://github.com/Om-Rohilla/firstlight/runs/155060803364) for `854d762` reported zero open issues and five passing conditions after those changes. The separate [Actions job](https://github.com/Om-Rohilla/firstlight/actions/runs/50273207341/job/155060541345) failed before any step ran. Automatic analysis did not import coverage. This evidence belongs to the development branch.
+
+## Morning report redesign
+
+The first view now selects the failed assertion. A row is a native button, so a reader can inspect a result with Enter. Switching scenarios changes the explanatory sentence, selected step and command. The source link uses the revision saved with the trial. The review panel displays the measurements for a locally verified repair separately from recorded GitHub observations.
+
+The coordinator used [monitoring](https://in.pinterest.com/pin/241787073741933193/) and [project dashboard](https://in.pinterest.com/pin/531002612337483844/) references to plan the hierarchy. Tirion wrote the markup, original vector art, styling and replay logic. The page uses embedded fonts and needs no additional assets. A draft mixed up trial and step indexes. Another rendered empty verification rows. Real recordings in Chromium exposed both problems despite passing JavaScript syntax checks.
+
+The coordinator checked every step of Original, Reversed, Isolated, Reduced and Patched against the recorded order, assertion, command and navigation limits. A browser download reopened on the selected run without network requests. A simulated connection loss displayed the saved recording. When the server returned the history in reverse order, the selection remained on the same run. No test changed the original recording.
+
+The revised page fit viewport widths of 320, 390, 600, 768, 961, 1024 and 1440 CSS pixels. Expanded details fit at 320, 390, 768, 961 and 1440 pixels. At 320 and 1440 pixels with details expanded, axe-core 4.10.3 in Chromium reported 42 passing rules and zero violations for the selected WCAG A/AA and best-practice checks. Color contrast over the illustration still required visual inspection. These spot checks cover the tested recordings in Chromium only.
+
+Some offline Tirion sessions timed out after successful file operations. The edit index records the final session outcome separately. The reviewer checked each before and after digest against the previous edit and the files on disk.

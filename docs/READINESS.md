@@ -4,6 +4,8 @@ Use the [evidence register](SUBMISSION.md) for the latest observations. A passin
 
 ## Connect the public project
 
+[WeMakeDevs has made Vortex optional for the event](https://t.me/WeMakeDevs/2893). A public project can use automatic SonarQube Cloud analysis to check the event gate on main. The steps below cover FirstLight's stricter repair policy, which also verifies the CI workflow and local Vortex access. A blocked preflight leaves local experiments and recorded playback available.
+
 1. Confirm the GitHub owner and the HTTPS origin. Limit any GitHub App installation to `Om-Rohilla/firstlight`. Import the existing public repository into [SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github). Check that the organization offers pre-merge pull request analysis and Vortex. The [OSS plan](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans) covers public projects and PR analysis. Stop if a payment or trial is required.
 2. Select CI-based analysis in the EU region for this workflow and turn off duplicate automatic analysis. Record the actual project and organization keys from the imported project. Set the two Actions variables and one repository secret listed in the [configuration reference](../README.md#configuration-reference). Keep the token out of chat, Git, command arguments and screenshots.
 3. In Tirion, open [`/config vortex`](https://www.tirioncode.com/docs/vortex/) and select the same region, organization and project. Check that verification is available. Confirm the selected target before allowing analysis. The service receives the files it analyzes.

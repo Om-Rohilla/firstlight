@@ -1,17 +1,25 @@
 function setupReplay(finding) {
   const buttons = document.querySelectorAll("[data-trial]");
   let selected = "original";
-  let index = 0;
+  let index = Math.max(0, finding.original.steps.findIndex(step => step.state === "failed"));
 
   buttons.forEach((btn) => {
     btn.onclick = function () {
       if (this.dataset.trial !== selected) {
         selected = this.dataset.trial;
-        index = 0;
+        index = Math.max(0, finding[selected].steps.findIndex(step => step.state === 'failed'));
       }
       render();
     };
   });
+
+  const hintDict = {
+    original: "Recorded order · Select a test to inspect its result.",
+    reverse: "Check availability before booking seat A.",
+    control: "Check availability on its own.",
+    reduced: "Remove the unrelated test and replay just the pair.",
+    patched: "Repeat the original order with the local repair."
+  };
 
   const render = () => {
     const currentTrial = finding[selected];
@@ -35,13 +43,25 @@ function setupReplay(finding) {
     steps.forEach((step, i) => {
       const li = document.createElement("li");
       const nameEl = document.createElement("strong");
-      nameEl.textContent = step.name;
+      const name = step.name.replace("order fixture > ", "");
+      nameEl.textContent = name.charAt(0).toUpperCase() + name.slice(1);
       const stateEl = document.createElement("span");
+      stateEl.className = "pill " + step.state;
       stateEl.textContent = step.state;
       const durationEl = document.createElement("code");
       durationEl.textContent = step.durationMs.toFixed(2) + " ms";
 
-      li.append(nameEl, stateEl, durationEl);
+      const button = document.createElement("button");
+      button.onclick = () => {
+        index = i;
+        render();
+        document.querySelector("#steps .current button").focus();
+      };
+      button.appendChild(nameEl);
+      button.appendChild(stateEl);
+      button.appendChild(durationEl);
+      button.setAttribute("aria-current", i === index ? "step" : "false");
+      li.appendChild(button);
       li.classList.add(step.state);
       if (i === index) {
         li.classList.add("current");
@@ -50,7 +70,9 @@ function setupReplay(finding) {
     });
 
     const assertion = document.getElementById("assertion");
-    assertion.textContent = currentTrial.steps[index].message || "Passed";
+    document.getElementById("hint").textContent = hintDict[selected];
+    assertion.className = steps[index].state;
+    assertion.textContent = steps[index].message || (steps[index].state === "passed" ? "Passed" : "Failed");
 
     const command = document.getElementById("command");
     command.textContent = currentTrial.command;

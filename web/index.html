@@ -1,82 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FirstLight · Morning report</title>
-  <link rel="icon" href="data:,">
-  <style>/*STYLES*/</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FirstLight · Morning report</title>
+<meta name="description" content="FirstLight replays tests in different orders to find where one test affects another." />
+<link rel="icon" href="data:,">
+<style>/*STYLES*/</style>
 </head>
 <body>
-  <header class="bar">
-    <div class="brand">
-      <svg width="44" height="36" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 6 22 A 16 16 0 0 1 38 22" fill="#F09A57" stroke="#333" stroke-width="2"/>
-        <line x1="8" y1="24" x2="42" y2="24" stroke="#333" stroke-width="2"/>
-        <line x1="11" y1="28" x2="33" y2="28" stroke="#333" stroke-width="2"/>
-      </svg>
-      <span>FirstLight</span>
-    </div>
-    <code id="repo"></code>
-    <select id="history" aria-label="Run history"></select>
-    <button id="export">Export report</button>
-  </header>
-
-  <section class="lead">
-    <h1>Morning report</h1>
-    <p id="summary"></p>
-    <small id="updated"></small>
-  </section>
-
-  <section class="rail">
-    <h2>Shift timeline</h2>
-    <ol id="timeline"></ol>
-  </section>
-
-  <div class="grid">
-    <article class="panel">
-      <small>Recorded run</small>
-      <h2>Replay the failure</h2>
-      <code id="file"></code>
-      <p id="cause"></p>
-      <nav class="tabs">
-        <button data-trial="original" class="tab">Original</button>
-        <button data-trial="reverse" class="tab">Reverse</button>
-        <button data-trial="control" class="tab">Isolated</button>
-        <button data-trial="reduced" class="tab">Reduced</button>
-      </nav>
-      <ol id="steps"></ol>
-      <pre id="assertion" aria-live="polite"></pre>
-      <div class="controls">
-        <button id="prev">Previous</button>
-        <span id="position" aria-live="polite"></span>
-        <button id="next">Next</button>
-        <button id="copy">Copy command</button>
-      </div>
-      <details>
-        <summary>Reproduce locally</summary>
-        <pre id="command"></pre>
-      </details>
-    </article>
-
-    <aside class="panel decision">
-      <h2>Decision</h2>
-      <strong id="verdict"></strong>
-      <p id="action"></p>
-      <dl id="checks"></dl>
-      <details>
-        <summary>Verification detail</summary>
-        <div id="evidence"></div>
-      </details>
-    </aside>
-  </div>
-
-  <details class="panel">
-    <summary>Trial receipts</summary>
-    <div id="receipts"></div>
-  </details>
-
-  <script id="data" type="application/json">__DATA__</script>
-  <script>/*LOGIC*/</script>
+<a class="skip" href="#report">Skip to report</a>
+<header class="bar">
+<div class="brand">
+<svg class="logo" width="40" height="36" viewBox="0 0 40 36" aria-hidden="true">
+  <path fill="#fa904d" d="M8 23a12 12 0 0 1 24 0Z"/>
+  <path stroke="#da6726" stroke-width="2.3" stroke-linecap="round" d="M20 3v4M6 9l3 3M34 9l-3 3M2 18l2 1M38 18l-2 1"/>
+  <path stroke="#143833" stroke-width="2.5" stroke-linecap="round" d="M3 24h34M11 30h18"/>
+</svg>
+<strong>FirstLight</strong>
+</div>
+<code id="repo"></code>
+<select id="history" aria-label="Run history"></select>
+<button id="export">Export report</button>
+</header>
+<main id="report">
+<section class="lead">
+<svg class="dawn" viewBox="0 0 600 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#443e70"/>
+    <stop offset=".5" stop-color="#d9777c"/>
+    <stop offset=".86" stop-color="#ffc988"/>
+  </linearGradient></defs>
+  <rect width="600" height="180" fill="url(#sky)"/>
+  <g fill="#fff3c7">
+    <circle cx="424" cy="111" r="92" opacity=".09"/>
+    <circle cx="424" cy="111" r="64" opacity=".18"/>
+    <circle cx="424" cy="111" r="44"/>
+    <circle cx="221" cy="19" r="1.5"/>
+    <circle cx="315" cy="45" r="1"/>
+    <circle cx="519" cy="33" r="1.5"/>
+    <circle cx="562" cy="24" r="1"/>
+  </g>
+  <path fill="#ad6576" d="M0 91L152 72L211 94L278 68L325 91L348 86L390 112L418 117L451 109L532 66L557 78L600 52V180H0Z"/>
+  <path fill="#684466" d="M0 90L134 57L209 106L255 90L312 110L338 105L410 141L490 112L507 101L531 105L593 71L600 74V180H0Z"/>
+  <path fill="#31284e" d="M0 81L143 85L215 125L245 120L297 135L331 131L392 150L463 142L528 120L570 99L600 93V180H0Z"/>
+  <path fill="#201e43" d="M0 104L210 140L249 134L320 154L394 166L481 157L564 126L600 122V180H0Z"/>
+</svg>
+<div class="intro">
+<small id="updated"></small>
+<h1>Morning report</h1>
+<p id="summary" aria-live="polite"></p>
+<p class="tagline">FirstLight changes the order of tests to find failures caused by shared state.</p>
+</div>
+</section>
+<section class="rail" aria-label="Investigation timeline">
+<ol id="timeline"></ol>
+</section>
+<div class="grid">
+<article class="panel replay">
+<div class="heading">
+<h2>Test replay</h2>
+<code id="file"></code>
+</div>
+<p id="cause"></p>
+<div class="tabs" role="group" aria-label="Replay scenario">
+<button class="tab" data-trial="original">Original</button>
+<button class="tab" data-trial="reverse">Reversed</button>
+<button class="tab" data-trial="control">Isolated</button>
+<button class="tab" data-trial="reduced">Reduced</button>
+<button class="tab" data-trial="patched" hidden>Patched</button>
+</div>
+<p id="hint"></p>
+<ol id="steps"></ol>
+<pre id="assertion" aria-live="polite"></pre>
+<div class="controls">
+<button id="prev">Previous</button>
+<span id="position" aria-live="polite"></span>
+<button id="next">Next</button>
+<button id="copy">Copy command</button>
+</div>
+<details>
+<summary>Reproduce locally</summary>
+<pre id="command"></pre>
+</details>
+</article>
+<aside class="panel decision">
+<div class="heading">
+<h2>Review status</h2>
+<strong id="verdict"></strong>
+</div>
+<p id="action"></p>
+<div id="metrics" hidden></div>
+<dl id="checks"></dl>
+<details>
+<summary>Verification details</summary>
+<div id="evidence"></div>
+</details>
+</aside>
+</div>
+<details class="panel trace">
+<summary>Trial history and agent log</summary>
+<div id="receipts"></div>
+</details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>/*LOGIC*/</script>
 </body>
 </html>

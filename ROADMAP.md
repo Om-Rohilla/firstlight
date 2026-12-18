@@ -12,8 +12,8 @@
 | VERIFIED | Draft identity and request guards | [Verified blob, CLI refusal and transport simulation](docs/BUILDER.md#candidate-identity-and-draft-request) |
 | PENDING | Live candidate publishing | Authorized remote draft creation and live recovery test |
 | VERIFIED | Cloud binding | [FirstLight on SonarQube Cloud](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight), initial PR scan on `8eabc58` |
-| BLOCKED | Review | Vortex enablement, exact-revision analysis and passing CI with LCOV |
-| VERIFIED | Recorded Morning Report | Standalone HTML and Markdown, replay and two responsive browser passes |
+| BLOCKED | Review | FirstLight repair checks require Vortex and passing CI with LCOV. [Event rules](docs/HACKATHON.md#sonarqube-and-vortex) separately require a passing main gate. |
+| VERIFIED | Recorded Morning Report | [Keyboard replay, offline run selection and seven viewport widths](docs/BUILDER.md#morning-report-redesign) |
 | VERIFIED | Candidate comparison | Local challenge results, replay, export and loopback refresh |
 | VERIFIED | Investigation progress | [Saved Omega checkpoints in the viewer](docs/BUILDER.md#unfinished-investigations) before a finding and through completion |
 | VERIFIED | Shift monitoring | [Post-graph progress, read-only PR checks and stale warning](docs/BUILDER.md#following-checks-during-a-shift) |

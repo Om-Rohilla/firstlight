@@ -12,8 +12,9 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Local recall and bounded requests | [Independent trials with confirmed recall](BUILDER.md#independent-investigations-with-memory) and [limit checks](BUILDER.md#local-run-boundaries) |
 | VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | VERIFIED | Supervised local patch and independent challenge | [Five replays, 20 unseen seeds, six orders](rehearsal.json) and local checks |
-| VERIFIED | Cloud binding and initial PR analysis | [Public OSS project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight). First automatic scan of PR 1 matched `8eabc58` and identified 16 issues. See [builder evidence](BUILDER.md#cloud-review). |
-| BLOCKED | Approval | Tirion reported Vortex disabled for the organization. No Vortex result or Cloud approval for the unpublished repair. |
+| VERIFIED | Cloud binding and PR analysis | [Public OSS project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight). The initial 16 issues on `8eabc58` fell to zero on `854d762` in [automatic PR analysis](BUILDER.md#cloud-review). |
+| VERIFIED | Event clarification | [WeMakeDevs allows teams to skip Vortex](https://t.me/WeMakeDevs/2893). The unchanged main gate remains mandatory. |
+| BLOCKED | FirstLight repair approval | Tirion reported Vortex disabled for the organization. The unpublished repair has no Vortex or Cloud approval. |
 | BLOCKED | Main gate and PR enforcement | Bootstrap main has zero analyzed lines. A successful Actions run, coverage import, reviewed implementation on main and unchanged passing gate are outstanding. |
 | VERIFIED | Investigation recovery | [Actual SIGKILL rehearsal](BUILDER.md) |
 | VERIFIED | Patch and verification recovery | [Two SIGKILLs and retained receipts](BUILDER.md#timed-run-and-interrupted-repair) |
@@ -22,7 +23,7 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Lost PR receipt simulation | [One local effect and zero additional writes after SIGKILL](BUILDER.md#lost-draft-receipt-simulation) |
 | VERIFIED | Draft request and revision guards | [Local binding, simulated writes and real GitHub reads](BUILDER.md#candidate-identity-and-draft-request) |
 | PENDING | Remote write and Cloud recovery | Live draft publishing and pending Cloud checks remain unverified |
-| VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
+| VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md#morning-report-redesign) across seven widths, keyboard replay and offline export |
 | VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
 | VERIFIED | Investigation progress | [Checkpoint replay in Chromium](BUILDER.md#unfinished-investigations) and isolated reader tests |
 | VERIFIED | Scheduler monitoring | [Read-only PR observation and browser checks](BUILDER.md#following-checks-during-a-shift). A stale timestamp prompts inspection, it cannot prove process death. |
