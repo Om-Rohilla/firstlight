@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FirstLight · Morning report</title>
+<meta name="description" content="FirstLight replays tests in different orders to find where one test affects another." />
+<link rel="icon" href="data:,">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<a class="skip" href="#report">Skip to report</a>
+<header class="bar">
+<div class="brand">
+<svg class="logo" width="40" height="36" viewBox="0 0 40 36" aria-hidden="true">
+  <path fill="#fa904d" d="M8 23a12 12 0 0 1 24 0Z"/>
+  <path stroke="#da6726" stroke-width="2.3" stroke-linecap="round" d="M20 3v4M6 9l3 3M34 9l-3 3M2 18l2 1M38 18l-2 1"/>
+  <path stroke="#143833" stroke-width="2.5" stroke-linecap="round" d="M3 24h34M11 30h18"/>
+</svg>
+<strong>FirstLight</strong>
+</div>
+<span id="repo">Test failure reports</span>
+<select id="history" aria-label="Choose a saved investigation"></select>
+<button id="export">Save all reports</button>
+</header>
+<main id="report">
+<section class="lead">
+<svg class="dawn" viewBox="0 0 600 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#443e70"/>
+    <stop offset=".5" stop-color="#d9777c"/>
+    <stop offset=".86" stop-color="#ffc988"/>
+  </linearGradient></defs>
+  <rect width="600" height="180" fill="url(#sky)"/>
+  <g fill="#fff3c7">
+    <circle cx="424" cy="111" r="92" opacity=".09"/>
+    <circle cx="424" cy="111" r="64" opacity=".18"/>
+    <circle cx="424" cy="111" r="44"/>
+    <circle cx="221" cy="19" r="1.5"/>
+    <circle cx="315" cy="45" r="1"/>
+    <circle cx="519" cy="33" r="1.5"/>
+    <circle cx="562" cy="24" r="1"/>
+  </g>
+  <path fill="#ad6576" d="M0 91L152 72L211 94L278 68L325 91L348 86L390 112L418 117L451 109L532 66L557 78L600 52V180H0Z"/>
+  <path fill="#684466" d="M0 90L134 57L209 106L255 90L312 110L338 105L410 141L490 112L507 101L531 105L593 71L600 74V180H0Z"/>
+  <path fill="#31284e" d="M0 81L143 85L215 125L245 120L297 135L331 131L392 150L463 142L528 120L570 99L600 93V180H0Z"/>
+  <path fill="#201e43" d="M0 104L210 140L249 134L320 154L394 166L481 157L564 126L600 122V180H0Z"/>
+</svg>
+<div class="intro">
+<small id="updated"></small>
+<h1>Why did the test fail?</h1>
+<p id="summary" aria-live="polite"></p>
+<p class="tagline">FirstLight runs software tests in different orders to find out when one test breaks another.</p>
+</div>
+</section>
+<details class="rail panel">
+<summary>How FirstLight investigated this failure</summary>
+<p>Four AI agents choose tests, explain the results, suggest a fix and review the plan. A test runner runs the actual code and saves each result.</p>
+<ol id="timeline"></ol>
+</details>
+<section class="panel" id="welcome" hidden>
+<h2>Try the booking example</h2>
+<p>Imagine two tests sharing a reservation list. One books seat A. The other expects to find it free. Run them in a different order and the result changes.</p>
+<p>With the local model ready, run this in a second terminal from the project folder. The report appears here when the tests finish.</p>
+<pre>npm run demo -- morning-01</pre>
+<a href="https://github.com/Om-Rohilla/firstlight/tree/feat/investigation#readme">Setup instructions on GitHub</a>
+</section>
+<div class="grid">
+<article class="panel replay">
+<div class="heading">
+<h2>Compare the test results</h2>
+</div>
+<p id="cause"></p>
+<div class="tabs" role="group" aria-label="Replay scenario">
+<button class="tab" data-trial="original">Book first</button>
+<button class="tab" data-trial="reverse">Check first</button>
+<button class="tab" data-trial="control">Check alone</button>
+<button class="tab" data-trial="reduced">Just the pair</button>
+<button class="tab" data-trial="patched" hidden>After fix</button>
+</div>
+<p id="hint"></p>
+<ol id="steps"></ol>
+<p id="explanation" aria-live="polite"></p>
+<pre id="assertion" aria-live="polite"></pre>
+<div class="controls">
+<button id="prev">Previous</button>
+<span id="position" aria-live="polite"></span>
+<button id="next">Next</button>
+</div>
+<details>
+<summary>Run this test on your computer</summary>
+<p>Use the recorded code version. For "After fix", apply the local fix first.</p>
+<code id="file"></code>
+<pre id="command"></pre>
+<button id="copy">Copy command</button>
+</details>
+</article>
+<aside class="panel decision">
+<div class="heading">
+<h2>Can we use the fix?</h2>
+<strong id="verdict"></strong>
+</div>
+<p id="action"></p>
+<div id="metrics" hidden></div>
+<p class="note">This page shows saved results. Saving downloads all reports in one HTML file for offline viewing.</p>
+<details>
+<summary>See all checks for this report</summary>
+<dl id="checks"></dl>
+<div id="evidence"></div>
+</details>
+</aside>
+</div>
+<details class="panel trace">
+<summary>Technical details and activity log</summary>
+<p id="identity"></p>
+<p>Each seed chooses a test order. Exit 0 means the command succeeded. Times are in UTC.</p>
+<div id="receipts"></div>
+</details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

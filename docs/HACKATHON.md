@@ -1,6 +1,18 @@
 # Night Shift 2026
 
-Reviewed 17 December 2026 IST. Official [event and scorecard](https://www.wemakedevs.org/hackathons/nightshift), [rules](https://www.wemakedevs.org/hackathons/nightshift/rules), [schedule](https://www.wemakedevs.org/hackathons/nightshift/schedule) and [resources](https://www.wemakedevs.org/hackathons/nightshift/resources).
+Reviewed 18 December 2026 IST. Official [event and scorecard](https://www.wemakedevs.org/hackathons/nightshift), [rules](https://www.wemakedevs.org/hackathons/nightshift/rules), [schedule](https://www.wemakedevs.org/hackathons/nightshift/schedule) and [resources](https://www.wemakedevs.org/hackathons/nightshift/resources).
+
+## What readers need to see
+
+The [submission checklist](https://www.wemakedevs.org/hackathons/nightshift) calls for an explanation of agent responsibilities and working setup instructions in the public README. The [rules](https://www.wemakedevs.org/hackathons/nightshift/rules) also require an open license and a repository free of secrets. The checklist does not require separately hosted web infrastructure. Show the local viewer in the recording and include the public repository and Cloud links.
+
+A useful handover explains what failed, what changed, whether it was tested and what still needs attention. [FirstLight's viewer](../README.md#read-the-morning-report) keeps failed tests visible and separates local outcomes from external review.
+
+## SonarQube and Vortex
+
+[WeMakeDevs clarified the access requirement](https://t.me/WeMakeDevs/2893). Teams can skip Vortex. Import the public GitHub repository into SonarQube Cloud and supply the project link with the unchanged quality gate passing on `main`. The [project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) and [PR 1 analysis](https://sonarcloud.io/dashboard?id=Om-Rohilla_firstlight&pullRequest=1) cover different revisions.
+
+FirstLight separately requires evidence for a repair before it can be approved. The internal preflight still checks Vortex and the exact hosted workflow. Neither a missing check nor a passing development branch counts as approval.
 
 ## Eligibility
 

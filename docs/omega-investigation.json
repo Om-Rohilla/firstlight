@@ -1,0 +1,68 @@
+{
+  "scope": "Local development smoke test. The checkout included uncommitted workflow code. No qualification or patch approval.",
+  "runtime": "v26.9.0",
+  "omega": "1.4.2",
+  "model": "qwen3.5:9b",
+  "phase": "finished",
+  "superstep": 6,
+  "steps": [
+    {
+      "nodeId": "input",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:13:50.322Z",
+      "endedAt": "2026-12-16T20:13:50.323Z"
+    },
+    {
+      "nodeId": "scout",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:13:50.326Z",
+      "endedAt": "2026-12-16T20:14:29.993Z",
+      "agentId": "scout"
+    },
+    {
+      "nodeId": "experiment",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:14:30.002Z",
+      "endedAt": "2026-12-16T20:14:31.905Z"
+    },
+    {
+      "nodeId": "diagnose",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:14:31.906Z",
+      "endedAt": "2026-12-16T20:14:34.854Z",
+      "agentId": "investigator"
+    },
+    {
+      "nodeId": "plan",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:14:34.856Z",
+      "endedAt": "2026-12-16T20:14:39.865Z",
+      "agentId": "coordinator"
+    },
+    {
+      "nodeId": "challenge",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:14:39.868Z",
+      "endedAt": "2026-12-16T20:15:13.180Z",
+      "agentId": "verifier"
+    },
+    {
+      "nodeId": "final",
+      "status": "succeeded",
+      "startedAt": "2026-12-16T20:15:13.183Z",
+      "endedAt": "2026-12-16T20:15:13.187Z"
+    }
+  ],
+  "experiment": {
+    "caseId": "test-run",
+    "confirmed": true,
+    "order": [
+      "order fixture > prior booking",
+      "order fixture > other seat",
+      "order fixture > available seat"
+    ],
+    "failure": "expected false to be true // Object.is equality",
+    "control": 0,
+    "reduced": 1
+  }
+}

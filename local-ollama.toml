@@ -1,0 +1,8 @@
+[provider_profiles.ollama]
+authentication = { primary = { source = "none" } }
+[model_profiles.local]
+provider_profile = "ollama"
+base_model = "qwen3.5:9b"
+temperature = 0.15
+[roles]
+build = "local"
