@@ -107,3 +107,9 @@ The [recovery test](../tests/unit/draft.test.ts) invokes the compiled coordinato
 On 18 December UTC a separate local exercise used an append-only file to count writes. On Node 22.22.0 and 26.9.0 the file contained one record, the restart made zero further creation calls and a second reopen retained the same draft number. Eighteen negative lookup cases covered missing or multiple results, draft state, number, marker, repository, branches and revisions. A changed target or changed receipt also blocked recovery. During development, these checks exposed a whitespace mismatch in the marker and an ambiguous description with markers for two cases. Tirion corrected both.
 
 The drill made no GitHub request. The [development PR](https://github.com/Om-Rohilla/firstlight/pull/1) is separate. Live candidate publishing, Cloud analysis and recovery from a real remote write remain unverified.
+
+## Scanner dependency check
+
+On 18 December, npm reported two low-severity entries connected to [GHSA-w73w-hhm4-q25p](https://github.com/advisories/GHSA-w73w-hhm4-q25p). The pinned scanner depended on node-forge 1.4.3. Tirion scoped an override to the scanner, and npm regenerated the lockfile with node-forge 1.4.5. The scanner remains at 5.1.0. Review the override again on the next scanner upgrade.
+
+The full npm audit returned zero findings. A separate installation with Node 22.22.0 and npm 10.9.4 resolved the patched version. The scanner loaded its CLI help. Type checks, lint and all 25 existing tests passed in that checkout. This checks local compatibility. The [release checks](READINESS.md) still require a hosted analysis on the actual revision.
