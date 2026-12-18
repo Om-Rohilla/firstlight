@@ -68,6 +68,17 @@ Use a new ID for every independent rehearsal. Leave the revision and environment
 
 The event checker tests internal consistency. Someone with write access to the ledger can replace local data. The command cannot prove unattended operation, account ownership or a hosted gate.
 
+### Watch an existing PR during a rehearsal
+
+Start on the exact head of PR 1 with GitHub CLI authenticated for read access. Use a fresh ID. Keep the same PR number when resuming.
+
+```sh
+FIRSTLIGHT_PR=1 npm run shift -- --id pr-watch --minutes 15
+FIRSTLIGHT_PR=1 npm run resume -- --id pr-watch
+```
+
+After the Omega investigation and each subsequent seed batch, the scheduler records a request and checks the published revision twice. A changed revision, inconsistent response or unavailable API blocks the check. The local experiments can still finish. Open **Trial receipts** for the UTC result and workflow URL when available. Leave `FIRSTLIGHT_PR` unset for a local-only rehearsal.
+
 ### Reproduce a lost draft receipt locally
 
 Run `npm run test:recovery` on a system with SIGKILL support. Alongside the interrupted investigation, the draft test starts a child process with its own temporary ledger. The child records its intent, writes a local file to simulate the remote effect and terminates before recording a PR number. The restarted coordinator must refuse to retry creation while the effect is uncertain. The test then supplies one matching draft and checks that the recovered number is durable.
@@ -105,7 +116,7 @@ npm run dev
 
 Open [the local report](http://127.0.0.1:4317/). Select a saved investigation. Step through the **Original** order, then compare **Reverse**, **Isolated** and **Reduced**. The reduced pair removes the unrelated seat. Expand **Reproduce locally** to inspect the exact command. Replay uses recorded results and never launches tests.
 
-The loopback page checks for unfinished Omega workflows every three seconds. **Checking test order** lists the run ID, next scheduled step, last checkpoint time, saved trial count and model request reservations. A checkpoint can outlive its process. If progress stops, inspect the coordinator before resuming the same ID. A finished graph disappears from this panel even if a separate repair or scheduling step continues.
+The loopback page checks for unfinished Omega workflows every three seconds. **Checking test order** lists the run ID, next scheduled step, last checkpoint time, saved trial count and model request reservations. When a timed investigation finishes its graph, the panel shows the saved batch count, task and latest CI state until the shift ends. After twelve minutes without a scheduler event, inspect the coordinator. A saved checkpoint can outlive the process. The panel cannot determine whether a separate repair worker is running.
 
 The report history refreshes every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Trial receipts** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording starts playback at the original first step.
 
@@ -184,6 +195,7 @@ The [example](.env.example) lists the intended operating limits. The Node comman
 | `BASE_BRANCH` | CI targets `main`. |
 | `TARGET_GLOB` | Reserved for discovery. Current experiments use explicit paths under `tests/fixtures`. |
 | `OMEGA_MODEL` | Local Ollama model for the workflow. Leave unset for `qwen3.5:9b`. Use the same model when resuming. |
+| `FIRSTLIGHT_PR` | Optional positive integer. Read the matching FirstLight PR during each shift cycle. The saved run identity includes this value. |
 | `SONAR_PROJECT_KEY` | GitHub Actions variable from the bound Cloud project. |
 | `SONAR_ORGANIZATION` | GitHub Actions variable for the Cloud organization key. |
 | `SONAR_TOKEN` | GitHub Actions secret available only in the scan step. |

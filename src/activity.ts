@@ -27,8 +27,44 @@ export function activity() {
       db.exec("BEGIN");
       const cp = read<CP>(db, "checkpoint");
 
-      if (!cp || cp.state.input.caseId !== id || cp.phase === "finished")
+      if (!cp || cp.state.input.caseId !== id) continue;
+      if (cp.phase === "finished") {
+        const shift = read<import("./journal.js").Shift>(db, "shift");
+        const events = read<import("./journal.js").Receipt[]>(db, "events");
+        const end = events?.at(-1);
+        if (
+          !shift ||
+          shift.finished ||
+          shift.id !== id ||
+          !end ||
+          end.id !== id ||
+          end.sha !== shift.sha
+        )
+          continue;
+        const check = events?.findLast((e) => e.actor === "github");
+        const status = check
+          ? " · CI " +
+            (check.task === "request" ? "PENDING" : check.detail.split(" ")[0])
+          : "";
+        const late =
+          Date.now() - Date.parse(end.utc) > 720000
+            ? " · Check coordinator"
+            : "";
+        rows.push({
+          id,
+          at: end.utc,
+          next:
+            "Schedule · " +
+            shift.epoch +
+            " batches · " +
+            end.task +
+            status +
+            late,
+          attempts: shift.attempt,
+          slots: read<number>(db, "modelSlots"),
+        });
         continue;
+      }
 
       const trials = [
         "original",

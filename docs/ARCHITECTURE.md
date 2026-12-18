@@ -19,6 +19,10 @@ One evidence model feeds a read-only loopback application and standalone Markdow
 
 The loopback viewer also requests `GET /activity` for unfinished graph checkpoints. A read transaction groups a case's checkpoint, trial receipts, scheduler attempt and model reservations. Only a checkpoint with a matching run ID contributes a row. The next node comes from Omega's saved schedule. Process liveness and remote check progress cannot be inferred from that record. The offline viewer removes the progress panel.
 
+For a finished graph with an unfinished timed shift, the reader also checks the shift and last event identity. It shows the latest recorded task and optional CI status. An outstanding request appears as PENDING. If twelve minutes pass without an event, the panel asks the reader to check the coordinator. Time since the last event is a warning only.
+
+The optional PR number participates in the run fingerprint. A new read starts after graph completion, on resuming unfinished work and after each scheduled pair. The checks record the request before contacting GitHub and a result after two matching observations. The workflow status refers to the published revision only. A failed request leaves the local trial evidence available and does not grant approval.
+
 This is the design contract. See [current status](SUBMISSION.md) for actual coverage.
 
 ## Development schedule

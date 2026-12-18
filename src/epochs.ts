@@ -7,7 +7,10 @@ import { trial } from "./trial.js";
 import type { Ledger } from "./ledger.js";
 import { record, type Shift } from "./journal.js";
 
+import { watch } from "./watch.js";
+
 export async function epochs(db: Ledger, s: Shift) {
+  watch(db, s);
   const deadline = s.started + s.minutes * 60000;
   while (Date.now() < deadline) {
     const plan = planOmegaDurableTaskSchedule({
@@ -80,6 +83,7 @@ export async function epochs(db: Ledger, s: Shift) {
     record(db, s, "investigator", key, JSON.stringify(observations));
 
     s.epoch += 1;
+    watch(db, s);
     s.last = Date.now();
     db.set("shift", s);
   }

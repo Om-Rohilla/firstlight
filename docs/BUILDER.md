@@ -121,3 +121,11 @@ In a disposable local Git repository with pushing disabled, the verifier checked
 On Node 22.22.0 and 26.9.0, five invalid argument combinations failed before network access. The adapter refused a full result page, a changed base or head, a branch move during lookup and an empty read-only result. A simulated timeout after creation caused one call across two attempts. A separate transport simulation checked the GitHub CLI arguments and JSON body. It counted 27 reads and one simulated write over a missing lookup, creation and two subsequent lookups.
 
 The actual GitHub reads found development PR 1 with head `791811f` and base `c68a49d`. A separate observer recorded the [workflow run](https://github.com/Om-Rohilla/firstlight/actions/runs/50228416919) as BLOCKED. The job had no steps. The development PR is unrelated to the private repair. No candidate was uploaded or created on GitHub.
+
+## Following checks during a shift
+
+On 18 December the read-only scheduler observer queried PR 1 twice. It saved the request before issuing the reads, then reported BLOCKED with the actual run, job and base. No remote mutation was requested. A clean checkout of `9653b84` also passed all 26 tests, two recovery tests, strict checks, lint and LCOV generation on Node 22.22.0.
+
+Isolated checks on Node 22 and 26 covered a local-only run, an in-progress job, inconsistent reads, a failed request with a private diagnostic, a stale timestamp and completion. A separate check confirmed identical fingerprints for the same PR on resume. Switching or removing the PR changed the fingerprint. Eight malformed numbers were rejected.
+
+In Chromium, an isolated route supplied test responses from the progress reader. The panel showed two batches, the second attempt and four reserved model slots. It followed PENDING into a stale BLOCKED result and cleared on completion. Widths of 390, 768, 1280 and 1440 pixels had zero horizontal overflow in both states. These were local interface checks. Live recovery during a pending SonarQube analysis remains unverified.

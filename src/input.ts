@@ -41,7 +41,10 @@ function inputs() {
     encoding: "utf8",
   });
   assert(diff === "", "BLOCKED. Uncommitted changes detected");
+  const pr = process.env.FIRSTLIGHT_PR || "";
+  assert(!pr || (/^[1-9][0-9]*$/.test(pr) && Number.isSafeInteger(Number(pr))));
   const fingerprint = createHash("sha256")
+    .update(pr ? "PR=" + pr + "|" : "")
     .update(readFileSync("package-lock.json"))
     .update(sha + process.version + (process.env.OMEGA_MODEL || "qwen3.5:9b"))
     .digest("hex");

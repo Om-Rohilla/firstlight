@@ -15,7 +15,8 @@
 | VERIFIED | Recorded Morning Report | Standalone HTML and Markdown, replay and two responsive browser passes |
 | VERIFIED | Candidate comparison | Local challenge results, replay, export and loopback refresh |
 | VERIFIED | Investigation progress | [Saved Omega checkpoints in the viewer](docs/BUILDER.md#unfinished-investigations) before a finding and through completion |
-| PENDING | Shift monitoring | Show the scheduler after graph completion, pending remote checks and recovery status |
+| VERIFIED | Shift monitoring | [Post-graph progress, read-only PR checks and stale warning](docs/BUILDER.md#following-checks-during-a-shift) |
+| PENDING | Live Cloud recovery | Recheck an interrupted observation while a real analysis is pending |
 | BLOCKED | Qualification | Owner approval, frozen revision and at least six continuous hours |
 | PENDING | Final review | Clean clone, verified links, short video and feedback |
 

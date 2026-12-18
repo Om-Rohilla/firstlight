@@ -24,7 +24,7 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Recorded report and playback | [Browser checks](BUILDER.md) across four widths, two passes and offline export |
 | VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
 | VERIFIED | Investigation progress | [Checkpoint replay in Chromium](BUILDER.md#unfinished-investigations) and isolated reader tests |
-| PENDING | Live shift | Scheduler after the graph, remote check status and interruption detection |
+| VERIFIED | Scheduler monitoring | [Read-only PR observation and browser checks](BUILDER.md#following-checks-during-a-shift). A stale timestamp prompts inspection, it cannot prove process death. |
 | PENDING | Runnable instructions | Test all commands on a fresh checkout |
 | BLOCKED | ≥6 hours of autonomous work | Preflight, authorization and verified log |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
