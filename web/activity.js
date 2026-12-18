@@ -67,5 +67,5 @@
     }
   }
 
-  refresh();
+  void refresh();
 })();

@@ -12,7 +12,7 @@ export function mainCheck(sha: string, get = remote): number {
   const checksYml = get(`contents/.github/workflows/checks.yml?ref=${sha}`) as {
     sha: string;
   };
-  assert.strictEqual(checksYml.sha, "ee6fa55807774ccabc3eb9b5e5aac084170b59d8");
+  assert.strictEqual(checksYml.sha, "91501f59f8d551bfee27b51d8d334caf18add9e1");
 
   const runs = get(
     "actions/workflows/checks.yml/runs?event=push&branch=main&per_page=1",

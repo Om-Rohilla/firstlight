@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
+import { ghPath } from "./tools.js";
 import type { Observation, Pull, Run, Job } from "./gate.js";
 import type { Ledger } from "./ledger.js";
 
 function api<T>(path: string): T {
   const result = execFileSync(
-    "gh",
+    ghPath(),
     ["api", "repos/Om-Rohilla/firstlight/" + path],
     { encoding: "utf8", timeout: 15000, stdio: ["ignore", "pipe", "ignore"] },
   );

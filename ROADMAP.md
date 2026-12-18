@@ -11,7 +11,8 @@
 | VERIFIED | Lost draft receipt simulation | [SIGKILL after a local write](docs/BUILDER.md#lost-draft-receipt-simulation), no repeat creation |
 | VERIFIED | Draft identity and request guards | [Verified blob, CLI refusal and transport simulation](docs/BUILDER.md#candidate-identity-and-draft-request) |
 | PENDING | Live candidate publishing | Authorized remote draft creation and live recovery test |
-| BLOCKED | Review | Vortex analysis and fresh Cloud gate on the exact revision |
+| VERIFIED | Cloud binding | [FirstLight on SonarQube Cloud](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight), initial PR scan on `8eabc58` |
+| BLOCKED | Review | Vortex enablement, exact-revision analysis and passing CI with LCOV |
 | VERIFIED | Recorded Morning Report | Standalone HTML and Markdown, replay and two responsive browser passes |
 | VERIFIED | Candidate comparison | Local challenge results, replay, export and loopback refresh |
 | VERIFIED | Investigation progress | [Saved Omega checkpoints in the viewer](docs/BUILDER.md#unfinished-investigations) before a finding and through completion |

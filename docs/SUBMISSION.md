@@ -6,14 +6,15 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | --- | --- | --- |
 | VERIFIED | Rules and scoring | [Event review](HACKATHON.md) |
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
-| VERIFIED | Public feature history and local build | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone of `9653b84` with 26 tests and a separate local secret scan |
+| VERIFIED | Public feature history and local build | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone of `8eabc58` with 29 tests, two recovery cases and a separate local secret scan |
 | VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
 | VERIFIED | Local Omega and parallel trials | [Smoke run](omega-investigation.json) and isolated concurrent pair |
 | VERIFIED | Local recall and bounded requests | [Independent trials with confirmed recall](BUILDER.md#independent-investigations-with-memory) and [limit checks](BUILDER.md#local-run-boundaries) |
 | VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | VERIFIED | Supervised local patch and independent challenge | [Five replays, 20 unseen seeds, six orders](rehearsal.json) and local checks |
-| BLOCKED | Approval | No verified Vortex or Cloud analysis of the change |
-| BLOCKED | Main gate and PR enforcement | Bound project, current analysis and required checks |
+| VERIFIED | Cloud binding and initial PR analysis | [Public OSS project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight). First automatic scan of PR 1 matched `8eabc58` and identified 16 issues. See [builder evidence](BUILDER.md#cloud-review). |
+| BLOCKED | Approval | Tirion reported Vortex disabled for the organization. No Vortex result or Cloud approval for the unpublished repair. |
+| BLOCKED | Main gate and PR enforcement | Bootstrap main has zero analyzed lines. A successful Actions run, coverage import, reviewed implementation on main and unchanged passing gate are outstanding. |
 | VERIFIED | Investigation recovery | [Actual SIGKILL rehearsal](BUILDER.md) |
 | VERIFIED | Patch and verification recovery | [Two SIGKILLs and retained receipts](BUILDER.md#timed-run-and-interrupted-repair) |
 | VERIFIED | Timed rehearsal | [15 minutes, one attempt, seven events](rehearsal.json) |

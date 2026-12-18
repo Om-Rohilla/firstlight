@@ -8,7 +8,7 @@ A test passes alone. After a particular neighbour, it fails. FirstLight is being
 
 ## Reproduce the controlled case
 
-Use Node 22.18 or newer. To try the current implementation from a new directory, start with the feature branch.
+Use macOS or Linux with Node 22.18 or newer. Install npm alongside the Node executable and Git at `/usr/bin/git`. Remote checks use GitHub CLI from `/usr/bin`, `/opt/homebrew/bin` or `/usr/local/bin`. The verifier resolves these executables independently of the caller's search path. To try the current implementation from a new directory, start with the feature branch.
 
 ```sh
 git clone --branch feat/investigation https://github.com/Om-Rohilla/firstlight.git
@@ -18,7 +18,7 @@ cd firstlight
 Run these commands from the root.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run typecheck
 npm run lint
 npm test
@@ -126,7 +126,7 @@ The report command writes a single investigation to `runs/rehearsal-01/report.ht
 
 ## Local repair contract
 
-The baseline is a fixed failing detector fixture. Keep the candidate as a separate path under tests/fixtures so the full suite can continue checking that the detector identifies a known failure. Reproduce the candidate itself before patching. Run the application from a trusted, clean checkout. Use a new detached worktree for each case and keep every repository credential out of the worker environment. No publishing credentials, general-purpose command execution or automatic merge. Consider this a development rehearsal while Vortex and Cloud are unavailable.
+The baseline is a fixed failing detector fixture. Keep the candidate as a separate path under tests/fixtures so the full suite can continue checking that the detector identifies a known failure. Reproduce the candidate itself before patching. Run the application from a trusted, clean checkout. Use a new detached worktree for each case and keep every repository credential out of the worker environment. No publishing credentials, general-purpose command execution or automatic merge. The local rehearsal remains separate from Vortex and Cloud approval.
 
 For this one fixture, permit only a beforeEach that restores the clock and constructs a fresh service. Require the same test names, assertion tokens, inventory and file paths. Keep a single writer. Persist an intent before invoking Tirion, then the session ID, status and a digest of the accepted change. Leave ambiguous outcomes blocked. Retain the worktree so the owner can inspect the result.
 
@@ -137,7 +137,7 @@ Use previously unseen seeds 900 through 919 and repeat the original seed five ti
 Use an unused worktree path and a fresh case ID. The example is for a trusted personal checkout with a running local Ollama service. Resolve any tracked changes before you start. Check the path and revision in both checkouts. Never run this in a shared or untrusted project.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run build
 git worktree add --detach ../firstlight-case-01 HEAD
 npm --prefix ../firstlight-case-01 ci --ignore-scripts
@@ -169,6 +169,8 @@ The report embeds local Latin subsets of [DM Sans](docs/licenses/DM-Sans-OFL.txt
 [MIT](LICENSE)
 
 ## Connect SonarQube Cloud
+
+FirstLight is bound to [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) in the EU region. Inspect the [PR analysis](https://sonarcloud.io/summary/new_code?id=Om-Rohilla_firstlight&pullRequest=1) separately from main. Automatic analysis supplies initial findings while hosted CI is unavailable. It does not upload local LCOV. Switch to CI-based analysis before enabling the Actions scan and verify the exact revision and coverage import before review.
 
 Import this public repository via GitHub and use CI-based analysis. Disable automatic analysis to avoid duplicate scans. Keep the event gate unchanged. In GitHub Actions add repository variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` using the actual Cloud keys. Configure `SONAR_TOKEN` as a repository secret with analysis permission. This workflow targets the default EU region. It intentionally fails closed without configuration. Do not expose secrets to forks.
 

@@ -34,10 +34,10 @@ function inputs() {
       "BLOCKED. resume requires exactly 4 arguments after command",
     );
   }
-  const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+  const sha = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
-  const diff = execFileSync("git", ["diff", "HEAD", "--name-only"], {
+  const diff = execFileSync("/usr/bin/git", ["diff", "HEAD", "--name-only"], {
     encoding: "utf8",
   });
   assert(diff === "", "BLOCKED. Uncommitted changes detected");

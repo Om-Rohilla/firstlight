@@ -137,3 +137,13 @@ On 18 December the [authorization and main tests](../tests/unit/night.test.ts) r
 Additional in-memory checks exercised the [main policy](../src/maincheck.ts) and [continuity checker](../src/continuity.ts) on Node 22.22.0 and 26.9.0. One matching control passed for each checker. Seventeen invalid workflow inputs were rejected, including a changed main commit, a mismatched run attempt, a different workflow file and missing, skipped or duplicated steps. Twenty-four invalid timing and receipt inputs were rejected, including a second attempt, excessive gap, missing trial, wrong seed and a reservation count above the limit.
 
 No simulated input was saved as run evidence. The actual fifteen-minute rehearsal still reports development evidence only. A qualifying run, human review of the log and current hosted analysis remain outstanding.
+
+## Cloud review
+
+On 18 December 2026 at 09:48:22 UTC the first [SonarQube Cloud PR analysis](https://sonarcloud.io/project/issues?id=Om-Rohilla_firstlight&pullRequest=1) matched [8eabc58](https://github.com/Om-Rohilla/firstlight/commit/8eabc5845de0ac7d9e9f664d6b67bd16dde4bd68). The Sonar way gate failed. Sonar reported ten executable lookup issues (S4036), one package installation issue (S6505), two unhandled promises (S9383), two default sorts (S2871) and one missing generic font family (S4649).
+
+The coordinator returned these findings to local Tirion. Its edits use explicit tool locations, disable install scripts in CI, handle the investigation and refresh promises, compare test names using localeCompare and provide a font fallback. The only workflow edit adds `--ignore-scripts` to `npm ci`. The reviewed workflow blob is `91501f59f8d551bfee27b51d8d334caf18add9e1`. Both observers require that exact blob. The workflow still requires all nine steps, including coverage and waiting for the Cloud gate.
+
+Some local model drafts introduced mistakes, including a recursive refresh and malformed cleanup. Review and strict compilation caught them. The [tool index](tirion.jsonl) preserves successful writes even when an individual session was cancelled or hit its step limit. Subsequent Tirion edits corrected the drafts. The final file digests were compared with the last tool receipts.
+
+The [main analysis](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) covered only the bootstrap revision. Tirion's setup reported that the organization had Vortex disabled. Neither a working Cloud connection nor a local test result establishes candidate approval.

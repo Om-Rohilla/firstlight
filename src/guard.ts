@@ -8,7 +8,7 @@ import { admit } from "./admit.js";
 export const target = "tests/fixtures/candidate.spec.ts";
 
 export function git(cwd: string, ...args: string[]): string {
-  return execFileSync("git", args, { cwd, encoding: "utf8" }).trimEnd();
+  return execFileSync("/usr/bin/git", args, { cwd, encoding: "utf8" }).trimEnd();
 }
 
 export function guard(root: string, sha: string, patched: boolean): string {

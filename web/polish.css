@@ -16,7 +16,7 @@ body {
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  font-family: "DM Sans";
+  font-family: "DM Sans", sans-serif;
   font-size: 24px;
   font-weight: bold;
   letter-spacing: -1px;

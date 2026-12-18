@@ -1,6 +1,7 @@
 import { trial, type Trial } from "./trial.js";
 import type { Ledger } from "./ledger.js";
 import { execFileSync } from "node:child_process";
+import { npmPath, toolPath } from "./tools.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
@@ -50,7 +51,10 @@ export async function verify(
     const names = result.steps.map((s) => s.name);
     const baseline = original.steps.map((s) => s.name);
     if (i < 5) assert.deepEqual(names, baseline);
-    assert.deepEqual(names.sort(), baseline.sort());
+    assert.deepEqual(
+      names.sort((a, b) => a.localeCompare(b)),
+      baseline.sort((a, b) => a.localeCompare(b)),
+    );
 
     results.push(result);
   }
@@ -61,10 +65,10 @@ export async function verify(
 
   for (const name of ["typecheck", "lint", "test", "coverage"]) {
     await db.once(`${patch}:check:${name}`, async () => {
-      execFileSync("npm", ["run", name], {
+      execFileSync(npmPath, ["run", name], {
         cwd,
         stdio: "ignore",
-        env: { PATH: process.env.PATH },
+        env: { PATH: toolPath },
         timeout: 180000,
       });
       return true;

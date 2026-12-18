@@ -9,7 +9,7 @@ const obs: Observation = {
   number: 1,
   sha,
   main,
-  workflowBlob: "ee6fa55807774ccabc3eb9b5e5aac084170b59d8",
+  workflowBlob: "91501f59f8d551bfee27b51d8d334caf18add9e1",
   pr: {
     state: "open",
     number: 1,
@@ -50,6 +50,8 @@ const obs: Observation = {
 it("VERIFIED when job exists with all steps completed", () => {
   const result = checkGate(obs);
   expect(result).toBe("VERIFIED");
+  const changed = { ...obs, workflowBlob: main };
+  expect(checkGate(changed)).toBe("BLOCKED");
 });
 
 it("BLOCKED when sha equals main (no PR)", () => {

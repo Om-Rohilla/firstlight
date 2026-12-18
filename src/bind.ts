@@ -30,7 +30,7 @@ export function bind(db: Ledger, caseId: string, head: string): Target {
   assert.strictEqual(diffSummary, "");
 
   const patchHash = createHash("sha256")
-    .update(execFileSync("git", ["show", head + ":" + target]))
+    .update(execFileSync("/usr/bin/git", ["show", head + ":" + target]))
     .digest("hex");
 
   const patch = db.get<string>("patch");

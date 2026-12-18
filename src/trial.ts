@@ -44,7 +44,7 @@ export async function trial(
   if (pattern && pattern.includes("'"))
     throw new Error("Pattern contains apostrophe");
 
-  const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+  const sha = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
     cwd,
     encoding: "utf8",
   }).trim();

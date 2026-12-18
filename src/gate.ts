@@ -85,7 +85,7 @@ export function checkGate(o: Observation): "VERIFIED" | "PENDING" | "BLOCKED" {
   }
 
   // Require trusted workflowBlob
-  if (o.workflowBlob !== "ee6fa55807774ccabc3eb9b5e5aac084170b59d8") {
+  if (o.workflowBlob !== "91501f59f8d551bfee27b51d8d334caf18add9e1") {
     return "BLOCKED";
   }
 

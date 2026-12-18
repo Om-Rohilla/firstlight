@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { npmPath, toolPath } from "./tools.js";
 import { git } from "./guard.js";
 import { mainCheck } from "./maincheck.js";
 
@@ -42,10 +43,10 @@ export function preflight(id: string, sha: string): void {
     stdio: "inherit",
     timeout: 120000,
   });
-  execFileSync("npm", ["run", "test:recovery"], {
+  execFileSync(npmPath, ["run", "test:recovery"], {
     stdio: "inherit",
     timeout: 180000,
-    env: { PATH: process.env.PATH },
+    env: { PATH: toolPath },
   });
   console.log("Verified main workflow", mainCheck(sha));
 }

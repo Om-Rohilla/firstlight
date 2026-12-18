@@ -23,7 +23,7 @@ if (db.get("shift") || db.get("repairBase")) {
 
 let fingerprint: string | undefined;
 try {
-  const head = execFileSync("git", ["rev-parse", "HEAD"], {
+  const head = execFileSync("/usr/bin/git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
   const lockContent = readFileSync("package-lock.json");
@@ -63,7 +63,7 @@ if (fingerprint) {
 console.log("PID:", process.pid);
 console.log("Run ID:", id);
 
-runWorkflow(db, "tests/fixtures/order.spec.ts", id)
+await runWorkflow(db, "tests/fixtures/order.spec.ts", id)
   .then((result) => {
     if (result.status !== "succeeded") {
       throw new Error("Workflow status: " + result.status);
