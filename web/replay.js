@@ -14,26 +14,20 @@ function setupReplay(finding) {
   });
 
   const hintDict = {
-    original: "Recorded order · Select a test to inspect its result.",
-    reverse: "Check availability before booking seat A.",
-    control: "Check availability on its own.",
-    reduced: "Remove the unrelated test and replay just the pair.",
-    patched: "Repeat the original order with the local repair."
+    original: "Select a test below to see its recorded result.",
+    reverse: "Starting with the availability check gives it a clean slate.",
+    control: "The availability test starts with no earlier reservations.",
+    reduced: "Skipping the test for seat B shows whether two tests are enough to cause the failure.",
+    patched: "The same order runs again. Each test now gets a fresh booking list."
   };
 
   const render = () => {
     const currentTrial = finding[selected];
 
     document.querySelectorAll("[data-trial]").forEach((btn) => {
-      btn.classList.remove("active");
-      btn.setAttribute("aria-pressed", "false");
-      if (btn.dataset.trial === selected) {
-        btn.classList.add("active");
-        btn.setAttribute(
-          "aria-pressed",
-          String(btn.dataset.trial === selected),
-        );
-      }
+      const active = btn.dataset.trial === selected;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     const steps = currentTrial.steps;
@@ -44,7 +38,8 @@ function setupReplay(finding) {
       const li = document.createElement("li");
       const nameEl = document.createElement("strong");
       const name = step.name.replace("order fixture > ", "");
-      nameEl.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+      const labels = { "prior booking": "Book seat A", "other seat": "Book seat B", "available seat": "Check that seat A is free" };
+      nameEl.textContent = labels[name] || name;
       const stateEl = document.createElement("span");
       stateEl.className = "pill " + step.state;
       stateEl.textContent = step.state;
@@ -71,6 +66,7 @@ function setupReplay(finding) {
 
     const assertion = document.getElementById("assertion");
     document.getElementById("hint").textContent = hintDict[selected];
+    document.getElementById("explanation").textContent = steps[index].message?.includes("expected false to be true") ? "The test expected to book the seat, but the booking was refused." : "";
     assertion.className = steps[index].state;
     assertion.textContent = steps[index].message || (steps[index].state === "passed" ? "Passed" : "Failed");
 
@@ -84,17 +80,8 @@ function setupReplay(finding) {
     const nextBtn = document.getElementById("next");
     const copyBtn = document.getElementById("copy");
 
-    if (index === 0) {
-      prevBtn.disabled = true;
-    } else {
-      prevBtn.disabled = false;
-    }
-
-    if (index === steps.length - 1) {
-      nextBtn.disabled = true;
-    } else {
-      nextBtn.disabled = false;
-    }
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === steps.length - 1;
 
     prevBtn.onclick = () => {
       if (index > 0) {

@@ -1,10 +1,151 @@
 # FirstLight
 
-FirstLight finds tests that fail only when another test runs first. It compares recorded test orders, narrows the failure to the smallest observed pair and checks a proposed repair before human review.
+**FirstLight finds software tests that pass alone and fail when another test runs first.** It saves the order that caused the failure, cuts out unrelated steps and shows whether a proposed fix worked.
 
-In the booking sample, one test reserves seat A. A later test expects the seat to be free. The morning report shows the failure, the same check passing alone and the result after a local repair.
+Imagine an app that sells tickets. One automated test reserves seat A. Another checks that a customer can book seat A on an empty seating chart. Both tests make sense. When they share a seating chart, the second test sees the first test's reservation.
 
-**Project status** · The supervised local repair passed five replays and 20 held-out seeds across all six orders of the booking sample. [See the recorded trials](docs/rehearsal.json). Patch approval and qualification remain blocked. The implementation is on the [draft feature branch](https://github.com/Om-Rohilla/firstlight/pull/1). See the [evidence register](docs/SUBMISSION.md).
+| What runs | What happens | What it tells us |
+| --- | --- | --- |
+| Check seat A alone | Pass | The check works with a fresh chart. |
+| Book A, book B, then check A | Fail | A previous test changed the result. |
+| Book A, then check A | Fail | The booking for B is irrelevant. |
+| Give each test a fresh chart and repeat the first failing order | Pass | Clearing the shared bookings between tests fixes this example. |
+
+The booking service is supposed to remember reservations. **The fix belongs in the test setup.** FirstLight leaves the booking rule and assertions intact.
+
+[Try it locally](#quick-start) · [Read the report](#read-the-morning-report) · [Architecture](#how-it-works) · [File guide](docs/FILES.md) · [Evidence](docs/SUBMISSION.md) · [License](LICENSE)
+
+![FirstLight showing why a booking changes the next test and which checks still need review](docs/morning-report.png)
+
+## Quick start
+
+The implementation is on [the development branch](https://github.com/Om-Rohilla/firstlight/tree/feat/investigation) in [draft PR 1](https://github.com/Om-Rohilla/firstlight/pull/1). The default branch currently contains the initial project only.
+
+Use macOS or Linux, Git, Node.js 22.18 or later and npm. Run only trusted code. This example runs real tests on your computer. For the four agents, install [Ollama](https://ollama.com/) and start it locally. There is no paid API key or cloud account needed for the local example.
+
+```sh
+git clone --branch feat/investigation https://github.com/Om-Rohilla/firstlight.git
+cd firstlight
+npm ci --ignore-scripts
+ollama pull qwen3.5:9b
+npm run demo -- rehearsal-01
+npm run report -- --id rehearsal-01
+npm run dev
+```
+
+Open [the local viewer](http://127.0.0.1:4317/) or open `runs/rehearsal-01/report.html` offline. Choose **Check alone**, then **Book first**. The same seat check changes from green to red. The model download is only needed once. Stop the viewer with Ctrl+C.
+
+- **Just want to see the failure?** Skip Ollama and follow [the three test commands](#reproduce-the-controlled-case) after installing dependencies.
+- **Want to see the fix?** The regular demo investigates. The [separate repair rehearsal](#rehearsal-setup) uses the Tirion CLI in a disposable checkout. The screenshot above shows that second workflow.
+- **Resuming after a crash?** Keep the same folder, code version, model and identifier. Repeat the demo command. Use a new identifier to start a different investigation. See [recovery instructions](docs/DEMO.md).
+
+## How it works
+
+FirstLight targets a controlled booking example in this repository. It does not accept arbitrary uploads or scan every test in an external project. The user interface is a read-only viewer. Commands start the work.
+
+```mermaid
+flowchart TD
+  A["Demo or timed shift"] --> B["Scout considers the saved case"]
+  B --> C["Vitest runs different orders in child processes"]
+  C --> D["Investigator explains the failure"]
+  D --> E["Coordinator proposes a setup change"]
+  E --> F["Verifier identifies missing checks"]
+  C --> G[("SQLite trial results")]
+  F --> G
+  G --> H["Morning report and offline HTML"]
+  I["Separate repair rehearsal"] --> J["Tirion edits a test copy"]
+  J --> K["Check the diff and run 25 trials"]
+  K --> G
+  K --> L["External checks and human review"]
+```
+
+[Omega](src/workflow.ts) coordinates four AI roles using a local model. A separate [test runner](src/trial.ts) executes the code. Only measured results determine whether the failure repeats.
+
+| Report step | Who does it | What gets passed on |
+| --- | --- | --- |
+| Find tests | Scout | A hypothesis about the supplied booking case, informed by previous findings |
+| Try orders | Vitest tool | Test names, order, assertion, command and outcome for each experiment |
+| Find cause | Investigator | An explanation based on the observed failures and passing comparison |
+| Plan fix | Coordinator | A proposed change restricted to test setup |
+| Review plan | Verifier | Missing checks and risks that still need attention |
+
+Each investigation has an ID, such as `rehearsal-01`. The [ledger](src/ledger.ts) stores completed work and the [workflow](src/workflow.ts) saves checkpoints. After interruption the same run can reuse completed trials. A timed shift also records UTC events and tries new orders on a schedule. The [architecture guide](docs/ARCHITECTURE.md) covers model limits, crash recovery and remote checks.
+
+### What has been demonstrated
+
+- **VERIFIED** · The [local fix](docs/rehearsal.json) passed five repeats of the failing order and 20 fresh shuffles. Those trials covered all six ways to arrange three tests. [Recovery exercises](docs/BUILDER.md) include real process termination.
+- **VERIFIED** · [SonarQube PR analysis](https://sonarcloud.io/dashboard?id=Om-Rohilla_firstlight&pullRequest=1) passed on `f3c864d`. That automatic scan did not import local coverage.
+- **BLOCKED** · The local fix has no approval. The implementation is awaiting review. Hosted verification, a passing [main gate](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) and an authorized uninterrupted run are outstanding.
+- **PENDING** · [Video and feedback](docs/SUBMISSION.md). A development rehearsal cannot supply the six-hour event log.
+
+### Find your way around the code
+
+| Location | Purpose |
+| --- | --- |
+| [sample](sample) and [fixtures](tests/fixtures) | Seat reservation rules and two deliberately order-sensitive test files |
+| [src](src) | Agent workflow, trial runner, saved work, supervised repair, GitHub review and report server |
+| [web](web) | Report text, replay controls, live progress, offline download, fonts and layout |
+| [tests/unit](tests/unit) | Behaviour, integrity, recovery and review-policy tests |
+| [Workflow](.github/workflows/checks.yml) and [Sonar settings](sonar-project.properties) | Hosted checks and the coverage input |
+| [docs](docs) | Design, builder evidence, event requirements, release checks and demo plan |
+
+The [complete file guide](docs/FILES.md) explains each source file, test, configuration and document. For common problems, see [troubleshooting](#troubleshooting).
+
+## Read the Morning Report
+
+If you closed the local server, reopen the report using the ID from the demo above.
+
+```sh
+npm run report -- --id rehearsal-01
+npm run dev
+```
+
+Open [the local report](http://127.0.0.1:4317/) and select a saved investigation. The menu groups recorded investigations by purpose and UTC time. **Test order** is a basic investigation, **Timed run** follows a schedule, **GitHub check** also observes a pull request and **Fix review** includes a proposed change. Open **Technical details and activity log** to find the original ID and code version. **Compare the test results** reads recorded outcomes. Selecting a scenario or a test never runs a command.
+
+| Scenario | What to look for |
+| --- | --- |
+| **Book first** | Start at the failed availability check. Select the earlier booking to see what it did first. |
+| **Check first** | Run the availability check before the booking and compare the result. |
+| **Check alone** | See how the availability check behaves on its own. |
+| **Just the pair** | Remove the unrelated seat and keep the two tests needed to show the failure. |
+| **After fix** | Where a repair was verified locally, compare the same order after the change. |
+
+Select a row or use **Previous** and **Next**. Expand **Run this test on your computer** to inspect the command. Run it in the checkout corresponding to the recording. The patched comparison requires the repaired file. The source link opens the original file at the recorded revision.
+
+**Can we use the fix?** separates the evidence for the local repair from external checks. The counts describe original replays, previously unseen shuffle seeds and distinct test orders. Several seeds can produce the same order. A passing local comparison does not approve a patch.
+
+The loopback page checks for unfinished Omega workflows every three seconds. **Investigation progress** lists the run ID, next scheduled step, last checkpoint time, saved trial count and model request reservations. When a timed investigation finishes its graph, the panel shows the saved batch count, task and latest CI state until the shift ends. After twelve minutes without a scheduler event, inspect the coordinator. A saved checkpoint can outlive the process. The panel cannot determine whether a separate repair worker is running.
+
+The report history refreshes every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Technical details and activity log** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording reopens the original order and selects the first failure, or the first test when every step passed.
+
+The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. **Save all reports** downloads a single HTML file. It includes all loaded recordings and reopens on the selected run. It omits the temporary connection warning and live progress panel. Review test names, paths, commands and assertion text before sharing any export.
+
+
+## Troubleshooting
+
+| What you see | How to interpret it |
+| --- | --- |
+| No runs yet | Leave the server open and run `npm run demo -- morning-01` from a second terminal in the same folder. Wait for a finding and a saved checkpoint. |
+| The model cannot connect | Start the local Ollama service on port 11434. Check `ollama list` for the configured model. |
+| The second example exits with code 1 | Look for the failed availability assertion. This is the expected reproduction. A missing dependency or a crashed process is a different problem. |
+| No **After fix** choice | The selected report has no saved trial for a proposed fix. Choose a completed fix review. |
+| A report says **Blocked** even after local tests pass | Look under **See all checks for this report**. A local test result and a cloud review can refer to different code versions. |
+| A command refuses an ID | Check the checkout and original command. IDs are scoped to a single workflow. Preserve saved work when investigating a mismatch. |
+| No new activity | Check the terminal. A saved checkpoint proves a step was recorded, but the process could have stopped. |
+
+## Night Shift submission guide
+
+The [event checklist](https://www.wemakedevs.org/hackathons/nightshift) asks for a public repository with instructions, a SonarQube Cloud link with a passing main gate, an unattended log of at least six consecutive hours, a demo of up to three minutes and feedback on both tools. The local viewer can be shown in the video. A separate hosted site is not listed.
+
+| Evidence | Where to look |
+| --- | --- |
+| How Tirion built the project and how edits were checked | [Builder record](docs/BUILDER.md) and [sanitized edit index](docs/tirion.jsonl) |
+| How the agents collaborate and restart | [Architecture](docs/ARCHITECTURE.md) and [real recovery procedure](docs/DEMO.md) |
+| What a development run proved | [Rehearsal measurements](docs/rehearsal.json) |
+| Main gate and exact commit | [Cloud project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) and [release checks](docs/READINESS.md) |
+| Remaining requirements | [Evidence register](docs/SUBMISSION.md), [rules summary](docs/HACKATHON.md) and [roadmap](ROADMAP.md) |
+
+Only publish reviewed, redacted evidence. Keep raw model messages, local databases, credentials, machine details and personal data out of Git.
 
 ## Reproduce the controlled case
 
@@ -15,7 +156,7 @@ git clone --branch feat/investigation https://github.com/Om-Rohilla/firstlight.g
 cd firstlight
 ```
 
-Run these commands from the root.
+Run these commands from the root. This section works without a model.
 
 ```sh
 npm ci --ignore-scripts
@@ -77,7 +218,7 @@ FIRSTLIGHT_PR=1 npm run shift -- --id pr-watch --minutes 15
 FIRSTLIGHT_PR=1 npm run resume -- --id pr-watch
 ```
 
-After the Omega investigation and each subsequent seed batch, the scheduler records a request and checks the published revision twice. A changed revision, inconsistent response or unavailable API blocks the check. The local experiments can still finish. Open **Trial history and agent log** for the UTC result and workflow URL when available. Leave `FIRSTLIGHT_PR` unset for a local-only rehearsal.
+After the Omega investigation and each subsequent seed batch, the scheduler records a request and checks the published revision twice. A changed revision, inconsistent response or unavailable API blocks the check. The local experiments can still finish. Open **Technical details and activity log** for the UTC result and workflow URL when available. Leave `FIRSTLIGHT_PR` unset for a local-only rehearsal.
 
 ### Reproduce a lost draft receipt locally
 
@@ -107,35 +248,6 @@ npm run verify:evidence -- --id night-01
 
 Never resume an interrupted qualifying attempt. Preserve the failed record and use a new ID after review and authorization. Local consistency checks cannot establish that nobody intervened.
 
-## Read the Morning Report
-
-Use the ID from the demo above.
-
-```sh
-npm run report -- --id rehearsal-01
-npm run dev
-```
-
-Open [the local report](http://127.0.0.1:4317/) and select a saved investigation. **Test replay** reads recorded results. Selecting a scenario or a test never runs a command.
-
-| Scenario | What to look for |
-| --- | --- |
-| **Original** | Start at the failed availability check. Select the earlier booking to see what it did first. |
-| **Reversed** | Run the availability check before the booking and compare the result. |
-| **Isolated** | See how the availability check behaves on its own. |
-| **Reduced** | Remove the unrelated seat and keep the two tests needed to show the failure. |
-| **Patched** | Where a repair was verified locally, compare the same order after the change. |
-
-Select a row or use **Previous** and **Next**. Expand **Reproduce locally** to inspect the command. Run it in the checkout corresponding to the recording. The patched comparison requires the repaired file. The source link opens the original file at the recorded revision.
-
-**Review status** separates the evidence for the local repair from external checks. The counts describe original replays, previously unseen shuffle seeds and distinct test orders. Several seeds can produce the same order. A passing local comparison does not approve a patch.
-
-The loopback page checks for unfinished Omega workflows every three seconds. **Checking test order** lists the run ID, next scheduled step, last checkpoint time, saved trial count and model request reservations. When a timed investigation finishes its graph, the panel shows the saved batch count, task and latest CI state until the shift ends. After twelve minutes without a scheduler event, inspect the coordinator. A saved checkpoint can outlive the process. The panel cannot determine whether a separate repair worker is running.
-
-The report history refreshes every ten seconds. A case appears after it has both a finding and a checkpoint. If a refresh fails, the last recording stays visible. **Trial history and agent log** includes the scheduler's UTC events when available. Reordering history preserves the run selection. A change to the recording reopens the original order and selects the first failure, or the first test when every step passed.
-
-The report command writes a single investigation to `runs/rehearsal-01/report.html` and `report.md`. The HTML embeds both fonts, the recording and the viewer so it can be opened offline. The browser export includes all loaded recordings and reopens on the selected run. It omits the temporary connection warning and live progress panel. Review test names, paths, commands and assertion text before sharing any export.
-
 ## Local repair contract
 
 The baseline is a fixed failing detector fixture. Keep the candidate as a separate path under tests/fixtures so the full suite can continue checking that the detector identifies a known failure. Reproduce the candidate itself before patching. Run the application from a trusted, clean checkout. Use a new detached worktree for each case and keep every repository credential out of the worker environment. No publishing credentials, general-purpose command execution or automatic merge. The local rehearsal remains separate from Vortex and Cloud approval.
@@ -158,19 +270,11 @@ git -C ../firstlight-case-01 diff -- tests/fixtures/candidate.spec.ts
 npm run report -- --id case-01
 ```
 
-Select `case-01` in the viewer. Compare **Original** and **Patched** at the last step of seed 1. Open **Verification details** to inspect the digest, actual trial counts and distinct orders. To repeat the patched command, run it inside the retained candidate worktree. The main checkout still contains the failing fixture.
+Choose the latest **Fix review** and confirm `case-01` under technical details. Compare **Book first** and **After fix** at the last step of seed 1. Open **See all checks for this report** to inspect the digest, actual trial counts and distinct orders. To repeat the patched command, run it inside the retained candidate worktree. The main checkout still contains the failing fixture.
 
 The worker gets a separate home directory under ignored state and a local, unauthenticated model profile. The supervisor disables environment inheritance. Its local sandbox sets the working directory and timeout. Tirion is restricted to reading and applying patches in the worktree. These controls depend on trusted installed programs and are insufficient isolation for arbitrary third-party code. Keep access credentials outside the checkout.
 
 Inspect the saved diff and results. Do not transfer a local rehearsal to main. If a worker may have written a change but completion was not recorded, investigate the worktree and session before any new attempt. An interruption after a confirmed worker result can be handled by reopening the same case and worktree on the same commit.
-
-## Intended workflow
-
-Scout selects a case. Investigator replays it in isolated Vitest processes. The repair coordinator delegates setup or teardown changes to Tirion. An independent verifier challenges the patch with the original order, unseen seeds and revision-specific checks. A human decides whether to merge.
-
-Use a trusted personal repository only. Running a test executes its code. The project targets Node 22.18 or newer, npm, Git, GitHub CLI, Omega and Tirion with SonarQube Cloud.
-
-[Architecture](docs/ARCHITECTURE.md) · [Milestones](ROADMAP.md) · [Event requirements](docs/HACKATHON.md) · [Evidence checklist](docs/SUBMISSION.md)
 
 ## Attribution
 
@@ -184,7 +288,7 @@ The report embeds local Latin subsets of [DM Sans](docs/licenses/DM-Sans-OFL.txt
 
 FirstLight is bound to [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight) in the EU region. Inspect the [PR analysis](https://sonarcloud.io/summary/new_code?id=Om-Rohilla_firstlight&pullRequest=1) separately from main. Automatic analysis supplies initial findings while hosted CI is unavailable. It does not upload local LCOV. Switch to CI-based analysis before enabling the Actions scan and verify the exact revision and coverage import before review.
 
-Import this public repository via GitHub and use CI-based analysis. Disable automatic analysis to avoid duplicate scans. Keep the event gate unchanged. In GitHub Actions add repository variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` using the actual Cloud keys. Configure `SONAR_TOKEN` as a repository secret with analysis permission. This workflow targets the default EU region. It intentionally fails closed without configuration. Do not expose secrets to forks.
+For a new installation, import this public repository via GitHub. When Actions can run the scanner, select CI-based analysis and disable automatic analysis to avoid duplicate scans. Keep the event gate unchanged. In GitHub Actions add repository variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` using the actual Cloud keys. Configure `SONAR_TOKEN` as a repository secret with analysis permission. This workflow targets the default EU region. It intentionally fails closed without configuration. Do not expose secrets to forks.
 
 [Night Shift allows teams to skip Vortex](https://t.me/WeMakeDevs/2893). The local demo and replay work without it. FirstLight's own repair approval and unattended preflight still require that check. Where the organization has access, use `/config vortex` in Tirion, select the same region, organization and project, then verify `tirion vortex status` from this checkout. Keep the candidate Cloud analysis separate. See [setup references](docs/HACKATHON.md).
 

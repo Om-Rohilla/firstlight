@@ -1,13 +1,26 @@
-# Architecture contract
+# How FirstLight works
 
-A run belongs to one trusted repository, revision, lockfile hash, allowlist and workflow version. A case names one test and file. A trial records the actual order from the reporter, random seed, exit, signature, elapsed time and replay command. A handoff links a case, actor, step and evidence IDs. Treat input strings as data, including repository text and model output.
+[Run the example](../README.md#quick-start) · [Find a file](FILES.md) · [Check the evidence](SUBMISSION.md)
+
+A **run** is one investigation. A **trial** is one execution of the tests within that investigation. A **seed** is the number used to shuffle them. The reporter records the order that actually ran. Different numbers can lead to the same order.
 
 ## Decision flow
 
-1. Scout ranks cases from test results, prior findings and available Cloud issues. Memory informs prioritization. SQLite determines completion.
-2. Investigator uses two isolated Vitest processes. Require a passing control and two matching failures on the same revision and order. Reduce predecessors and replay. Count distinct orders separately from seeds.
-3. Repair coordinator leases a single worktree and supervises Tirion with a narrow file list, bounded time and no push access. Accept at most two attempts. Reject ambiguous diff, changed assertions, altered test inventory, retries, sleeps, suppressions or CI changes.
-4. Verifier independently repeats the original order five times, uses 20 unseen seeds, runs the suite, types, lint and coverage, and checks Vortex and Cloud separately. Recheck head and base. A missing, stale or non-passing result blocks review. A human retains merge authority.
+1. The [demo](../src/run.ts) selects a fixed test file. The [Omega graph](../src/workflow.ts) supplies the case ID, file and relevant previous findings to the Scout. Current scope is the booking example. Case discovery across arbitrary repositories and Cloud issue ranking are outside this implementation.
+2. The [trial tool](../src/investigate.ts) runs the original and reverse orders concurrently. It repeats the original, checks availability alone and tries just the booking and availability tests. Confirmation requires matching code and dependency versions, a stable failure, passing comparisons and the same assertion in the shorter sequence.
+3. The Investigator interprets the results, the Coordinator drafts a setup-only request and the Verifier flags unchecked claims. These roles use a local model. Their responses cannot authorize a repair or override a test result.
+4. A [separate supervisor](../src/rehearse.ts) can delegate a candidate edit to Tirion in another worktree. The [admission check](../src/admit.ts) expects a reset of the test clock and a new booking service before each test. A different token sequence is rejected.
+5. [Independent checks](../src/verify.ts) run five repeats, 20 fresh shuffles, type checking, lint, unit tests and coverage. The result remains blocked for external checks and human review. Neither an agent nor the viewer merges a change.
+
+### Where the evidence goes
+
+| Input | Saved in | Read by |
+| --- | --- | --- |
+| Trial results and workflow checkpoints | Private SQLite ledger for the run | Resume logic, activity monitor and report reader |
+| Scoped earlier findings | Local recall store | Scout input for another investigation |
+| Scheduled work | Ledger and exported JSON Lines log | Evidence checker and technical details |
+| Proposed repair | Separate worktree and digest in the ledger | Local verification, draft identity checks and report |
+| Workflow observation | Revision-specific result and job identifiers | Review command and timed report |
 
 ## Recovery
 

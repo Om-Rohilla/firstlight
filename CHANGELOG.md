@@ -63,3 +63,9 @@
 - Added repository-scoped failure signatures, a single writer across three entry points and a persistent 24-request limit per run.
 - Show unfinished Omega checkpoints and trial counts in the Morning Report before a finding exists.
 - Added a local lost-receipt simulation with SIGKILL and draft identity checks. Candidate publishing remains off.
+
+## 2026-12-18 · Read a failure from the report
+
+- Put the seat reservation and the failed check first. Move the test command, timeline, raw identifiers and review evidence under descriptive headings.
+- Name saved reports by purpose and time. Show the first command and an explanation when no recordings exist.
+- Add a README walkthrough, architecture diagram, file guide and reproducible comparisons.

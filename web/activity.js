@@ -19,6 +19,7 @@
       const rows = await res.json();
 
       if (!Array.isArray(rows)) {
+        section.hidden = false;
         section.textContent = "Progress offline. Reconnecting…";
         return;
       }
@@ -37,18 +38,26 @@
       section.style.overflowWrap = "anywhere";
 
       const lines = rows.map((row) => {
-        let line = "Checking test order";
-        line += "\nRun " + row.id;
-        if (row.next) line += " · " + row.next;
-        if (row.step !== undefined) line += "\nCheckpoint " + row.step;
+        const steps = {
+          scout: "Look for tests that share data",
+          experiment: "Run the tests in different orders",
+          diagnose: "Compare failures with passing checks",
+          plan: "Suggest a change to the test setup",
+          challenge: "Review the plan and missing checks",
+          pending: "Wait for the next step",
+          final: "Save the investigation"
+        };
+        let line = "Investigation progress · " + row.id;
+        if (row.next) line += "\nNext step · " + (steps[row.next] || row.next);
+        if (row.step !== undefined) line += "\nSaved step " + row.step;
         if (row.trials !== undefined)
-          line += " · " + row.trials + " of 5 trials saved";
+          line += " · " + row.trials + " of 5 test runs saved";
         if (row.at)
           line += "\nSaved " + row.at.slice(0, 19).replace("T", " ") + " UTC";
         if (row.attempts) line += "\nShift attempt " + row.attempts;
         if (row.slots !== undefined)
           line += "\nModel requests reserved · " + row.slots + " of 24";
-        if (row.id) line += "\nIf interrupted, resume the same ID.";
+        if (row.id) line += "\nIf the process stopped, restart it with the same report ID. Saved results will be reused.";
         return line;
       });
 

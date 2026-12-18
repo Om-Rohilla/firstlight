@@ -6,7 +6,7 @@ function detailsFor(run) {
   for (const step of run.steps) {
     if (step.nodeId === "input" || step.nodeId === "final") continue;
     const li = document.createElement("li");
-    const labels = { scout: "Scout", experiment: "Test", diagnose: "Diagnose", plan: "Plan", challenge: "Verify" };
+    const labels = { scout: "Find tests", experiment: "Try orders", diagnose: "Find cause", plan: "Plan fix", challenge: "Review plan" };
     const title = document.createElement("strong");
     title.textContent = labels[step.nodeId] || step.nodeId;
     const time = document.createElement("time");
@@ -24,9 +24,9 @@ function detailsFor(run) {
   if (github?.task === "request") result = "PENDING";
   else if (["BLOCKED", "PENDING", "VERIFIED"].includes(word)) result = word;
   const checks = [
-    ["Reproduction", f.confirmed ? "Confirmed" : "Unverified"],
-    ["Tirion repair", run.patch ? "Recorded" : "Not run"],
-    ["Local checks", run.verification?.local ? "Passed" : "Unverified"],
+    ["Failure repeated", f.confirmed ? "Confirmed" : "Unverified"],
+    ["Proposed fix", run.patch ? "Recorded" : "Not run"],
+    ["Tests after fix", run.verification?.local ? "Passed" : "Unverified"],
     ["Vortex", "Unavailable"],
     ["SonarQube Cloud", "Unverified"],
     ["GitHub Actions", result],
@@ -63,11 +63,11 @@ function detailsFor(run) {
   }
 
   const pVortex = document.createElement("p");
-  pVortex.textContent = "Vortex is a FirstLight repair check. Night Shift requires SonarQube on main.";
+  pVortex.textContent = "Vortex and SonarQube check the code. This report only shows checks recorded for this investigation. A separate check on GitHub can cover a different version.";
   id("evidence").appendChild(pVortex);
 
   id("receipts").replaceChildren();
-  const names = { original: "Original", reverse: "Reversed", repeat: "Repeat", control: "Isolated", reduced: "Reduced", patched: "Patched" };
+  const names = { original: "Book first", reverse: "Check first", repeat: "Repeat", control: "Check alone", reduced: "Just the pair", patched: "After fix" };
   for (const [key, name] of Object.entries(names)) {
     const trial = f[key];
     if (!trial) continue;

@@ -19,9 +19,9 @@
 </svg>
 <strong>FirstLight</strong>
 </div>
-<code id="repo"></code>
-<select id="history" aria-label="Run history"></select>
-<button id="export">Export report</button>
+<span id="repo">Test failure reports</span>
+<select id="history" aria-label="Choose a saved investigation"></select>
+<button id="export">Save all reports</button>
 </header>
 <main id="report">
 <section class="lead">
@@ -48,58 +48,72 @@
 </svg>
 <div class="intro">
 <small id="updated"></small>
-<h1>Morning report</h1>
+<h1>Why did the test fail?</h1>
 <p id="summary" aria-live="polite"></p>
-<p class="tagline">FirstLight changes the order of tests to find failures caused by shared state.</p>
+<p class="tagline">FirstLight runs software tests in different orders to find out when one test breaks another.</p>
 </div>
 </section>
-<section class="rail" aria-label="Investigation timeline">
+<details class="rail panel">
+<summary>How FirstLight investigated this failure</summary>
+<p>Four AI agents choose tests, explain the results, suggest a fix and review the plan. A test runner runs the actual code and saves each result.</p>
 <ol id="timeline"></ol>
+</details>
+<section class="panel" id="welcome" hidden>
+<h2>Try the booking example</h2>
+<p>Imagine two tests sharing a reservation list. One books seat A. The other expects to find it free. Run them in a different order and the result changes.</p>
+<p>With the local model ready, run this in a second terminal from the project folder. The report appears here when the tests finish.</p>
+<pre>npm run demo -- morning-01</pre>
+<a href="https://github.com/Om-Rohilla/firstlight/tree/feat/investigation#readme">Setup instructions on GitHub</a>
 </section>
 <div class="grid">
 <article class="panel replay">
 <div class="heading">
-<h2>Test replay</h2>
-<code id="file"></code>
+<h2>Compare the test results</h2>
 </div>
 <p id="cause"></p>
 <div class="tabs" role="group" aria-label="Replay scenario">
-<button class="tab" data-trial="original">Original</button>
-<button class="tab" data-trial="reverse">Reversed</button>
-<button class="tab" data-trial="control">Isolated</button>
-<button class="tab" data-trial="reduced">Reduced</button>
-<button class="tab" data-trial="patched" hidden>Patched</button>
+<button class="tab" data-trial="original">Book first</button>
+<button class="tab" data-trial="reverse">Check first</button>
+<button class="tab" data-trial="control">Check alone</button>
+<button class="tab" data-trial="reduced">Just the pair</button>
+<button class="tab" data-trial="patched" hidden>After fix</button>
 </div>
 <p id="hint"></p>
 <ol id="steps"></ol>
+<p id="explanation" aria-live="polite"></p>
 <pre id="assertion" aria-live="polite"></pre>
 <div class="controls">
 <button id="prev">Previous</button>
 <span id="position" aria-live="polite"></span>
 <button id="next">Next</button>
-<button id="copy">Copy command</button>
 </div>
 <details>
-<summary>Reproduce locally</summary>
+<summary>Run this test on your computer</summary>
+<p>Use the recorded code version. For "After fix", apply the local fix first.</p>
+<code id="file"></code>
 <pre id="command"></pre>
+<button id="copy">Copy command</button>
 </details>
 </article>
 <aside class="panel decision">
 <div class="heading">
-<h2>Review status</h2>
+<h2>Can we use the fix?</h2>
 <strong id="verdict"></strong>
 </div>
 <p id="action"></p>
 <div id="metrics" hidden></div>
-<dl id="checks"></dl>
+<p class="note">This page shows saved results. Saving downloads all reports in one HTML file for offline viewing.</p>
 <details>
-<summary>Verification details</summary>
+<summary>See all checks for this report</summary>
+<dl id="checks"></dl>
 <div id="evidence"></div>
 </details>
 </aside>
 </div>
 <details class="panel trace">
-<summary>Trial history and agent log</summary>
+<summary>Technical details and activity log</summary>
+<p id="identity"></p>
+<p>Each seed chooses a test order. Exit 0 means the command succeeded. Times are in UTC.</p>
 <div id="receipts"></div>
 </details>
 </main>

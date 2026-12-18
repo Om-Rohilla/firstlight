@@ -1,3 +1,15 @@
+function reportOption(run, i) {
+  let label = "Test order";
+  if (run.patch) label = "Fix review";
+  else if (run.events?.some(e => e.actor === "github")) label = "GitHub check";
+  else if (run.events?.length) label = "Timed run";
+  const date = new Date(run.updated).toUTCString();
+  const option = new Option(label + " · " + date.slice(5, 11) + " " + date.slice(17, 22) + " UTC", String(i));
+  option.dataset.id = run.id;
+  option.title = run.id;
+  return option;
+}
+
 const runs = JSON.parse(el("data").textContent);
 
 // Poll root with no-store every 10s if origin is exactly http://127.0.0.1:4317
@@ -30,36 +42,19 @@ if (location.origin === "http://127.0.0.1:4317") {
         // Refresh history options with parsed run.id and their indexes
         const newRuns = JSON.parse(newData);
         const select = el("history");
-        const saved = select.selectedOptions[0]?.textContent;
+        const saved = select.selectedOptions[0]?.dataset.id;
         select.replaceChildren();
-        newRuns.forEach((run, i) => select.add(new Option(run.id, String(i))));
+        newRuns.forEach((run, i) => select.add(reportOption(run, i)));
 
         // Retain selected id if it still exists
         const selectedIndex = Array.from(select.options).findIndex(
-          (opt) => opt.textContent === saved,
+          (opt) => opt.dataset.id === saved,
         );
         if (selectedIndex !== -1 && newRuns[selectedIndex]) {
           select.selectedIndex = selectedIndex;
         }
 
-        // Call show() only on changes
         show();
-
-        // If first run appeared from empty or last disappeared, reload
-        if (
-          newRuns.length === 0 &&
-          el("summary").textContent === "No runs yet"
-        ) {
-          location.reload();
-        } else if (
-          el("summary").textContent !== "No runs yet" &&
-          newRuns.length === 0
-        ) {
-          location.reload();
-        }
-
-        // Clear warning after successful poll
-        status.hidden = true;
       }
     } catch (e) {
       status.textContent = "Offline · Showing the last saved recording.";
@@ -72,10 +67,12 @@ if (location.origin === "http://127.0.0.1:4317") {
 
 const select = el("history");
 select.replaceChildren();
-runs.forEach((run, i) => select.add(new Option(run.id, String(i))));
+runs.forEach((run, i) => select.add(reportOption(run, i)));
 if (runs.length === 0) {
   el("summary").textContent = "No runs yet";
-  el("updated").textContent = "Start a recording with npm run demo -- morning-01";
+  document.querySelector("h1").textContent = "Find tests that break each other";
+  el("updated").textContent = "FirstLight booking example";
+  el("welcome").hidden = false;
   document
     .querySelectorAll(".grid,.rail,details,#export,#history")
     .forEach((n) => (n.hidden = true));

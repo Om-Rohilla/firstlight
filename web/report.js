@@ -6,21 +6,23 @@ function show() {
   const f = run.finding;
   const v = run.verification;
 
-  el("repo").textContent = run.repo + " / " + run.branch;
+  el("identity").textContent = run.repo + " · Report " + run.id + " · Code version " + run.branch;
   el("updated").textContent = "Recorded · " + new Date(run.updated).toUTCString();
-  el("verdict").textContent = "Blocked";
+  el("verdict").textContent = run.patch ? "Blocked" : "No fix yet";
 
   if (f.confirmed) {
-    const summary = "One test fails after a prior booking.";
-    const cause = "An earlier test reserves seat A. The availability check still expects it to be free.";
+    document.querySelector("h1").textContent = "Why did the seat test fail?";
+    const summary = "One test books seat A. A later test expects a free seat, but the booking is still there.";
+    const cause = "Try Check alone. The seat is free. Switch back to Book first to see the failure. These controls replay saved results.";
     el("summary").textContent = summary;
     el("cause").textContent = cause;
   } else {
+    document.querySelector("h1").textContent = "What changed between runs?";
     el("summary").textContent = "Test order could not explain the failure.";
     el("cause").textContent = "Compare the recorded runs to see what changed.";
   }
 
-  el("action").textContent = run.patch ? "The repair needs Vortex and SonarQube checks on the same revision." : "No patch yet. Inspect the shared booking cache.";
+  el("action").textContent = run.patch ? "Wait for automated code checks and a person to review this change before merging it." : "No fix was tested in this report. Give each test a fresh set of bookings, then try the same order again.";
 
   const link = document.createElement("a");
   link.href = "https://github.com/Om-Rohilla/firstlight/blob/" + f.original.sha + "/" + f.original.file;
@@ -35,8 +37,8 @@ function show() {
   if (v?.local) {
     el("metrics").hidden = false;
     const summaryText = el("summary");
-    summaryText.textContent += " A repair passed local checks.";
-    [[v.replayed, "Replays"], [v.heldOut, "New seeds"], [v.distinctOrders, "Orders"]].forEach(([count, label]) => {
+    summaryText.textContent += " The proposed fix passed on this computer.";
+    [[v.replayed, "Repeat runs"], [v.heldOut, "New shuffles"], [v.distinctOrders, "Test orders"]].forEach(([count, label]) => {
       const div = document.createElement("div");
       const number = document.createElement("strong");
       const caption = document.createElement("span");

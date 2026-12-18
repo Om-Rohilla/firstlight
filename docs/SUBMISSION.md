@@ -6,13 +6,13 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | --- | --- | --- |
 | VERIFIED | Rules and scoring | [Event review](HACKATHON.md) |
 | VERIFIED | Open-source terms | [MIT](../LICENSE) |
-| VERIFIED | Public feature history and local build | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone of `8eabc58` with 29 tests, two recovery cases and a separate local secret scan |
+| VERIFIED | Public feature history and local build | [Draft PR](https://github.com/Om-Rohilla/firstlight/pull/1), clean clone of `f3c864d` with 29 tests, two recovery cases and a separate local secret scan |
 | VERIFIED | Primary builder and AI disclosure | [Local Tirion edit history](BUILDER.md) and README |
 | VERIFIED | Local Omega and parallel trials | [Smoke run](omega-investigation.json) and isolated concurrent pair |
 | VERIFIED | Local recall and bounded requests | [Independent trials with confirmed recall](BUILDER.md#independent-investigations-with-memory) and [limit checks](BUILDER.md#local-run-boundaries) |
 | VERIFIED | Order reproduction | Controlled fixture, seed 1 fails repeatedly, isolated control and seed 3 pass |
 | VERIFIED | Supervised local patch and independent challenge | [Five replays, 20 unseen seeds, six orders](rehearsal.json) and local checks |
-| VERIFIED | Cloud binding and PR analysis | [Public OSS project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight). The initial 16 issues on `8eabc58` fell to zero on `854d762` in [automatic PR analysis](BUILDER.md#cloud-review). |
+| VERIFIED | Cloud binding and PR analysis | [Public OSS project](https://sonarcloud.io/project/overview?id=Om-Rohilla_firstlight). The initial 16 issues on `8eabc58` fell to zero on `854d762` in [automatic PR analysis](BUILDER.md#cloud-review). A subsequent CSS issue on `4b9202b` was fixed on [f3c864d](https://github.com/Om-Rohilla/firstlight/commit/f3c864daea9566260bab1e017a74b566c3e862ac) with five passing conditions and zero open issues. |
 | VERIFIED | Event clarification | [WeMakeDevs allows teams to skip Vortex](https://t.me/WeMakeDevs/2893). The unchanged main gate remains mandatory. |
 | BLOCKED | FirstLight repair approval | Tirion reported Vortex disabled for the organization. The unpublished repair has no Vortex or Cloud approval. |
 | BLOCKED | Main gate and PR enforcement | Bootstrap main has zero analyzed lines. A successful Actions run, coverage import, reviewed implementation on main and unchanged passing gate are outstanding. |
@@ -27,7 +27,8 @@ VERIFIED requires a reproducible observation. BLOCKED means a dependency is miss
 | VERIFIED | Patch comparison and refresh | [Five playback modes, four widths, offline export and reconnect](BUILDER.md#comparing-a-local-candidate) |
 | VERIFIED | Investigation progress | [Checkpoint replay in Chromium](BUILDER.md#unfinished-investigations) and isolated reader tests |
 | VERIFIED | Scheduler monitoring | [Read-only PR observation and browser checks](BUILDER.md#following-checks-during-a-shift). A stale timestamp prompts inspection, it cannot prove process death. |
-| PENDING | Runnable instructions | Test all commands on a fresh checkout |
+| VERIFIED | Local rehearsal | Fresh clone of `f3c864d`, three README fixture commands, short PR observation, report, evidence check, reopen and changed-PR refusal |
+| PENDING | External commands | Live draft creation and the authorized night run need separate evidence |
 | VERIFIED | Night run controls | [Main and timing refusal cases](BUILDER.md#night-run-controls). See the [release checklist](READINESS.md). |
 | BLOCKED | ≥6 hours of autonomous work | Passing hosted preflight, authorization and a real uninterrupted log are outstanding |
 | PENDING | Video and sponsor feedback | [Shot list](DEMO.md) and owner form |
